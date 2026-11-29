@@ -1,0 +1,21 @@
+{"id":"2026-11-29-db-cooper","header":"D.B. COOPER",
+"script":"November 24th, 1971. A man in a dark suit buys a plane ticket under the name Dan Cooper. Calm. Polite. Orders a bourbon. Then he hands the flight attendant a note. He has a bomb. His demands? Two hundred thousand dollars, and four parachutes. In Seattle, he gets both, lets the passengers go, and sends the plane back into the night sky. Somewhere over the woods of southwest Washington, he opens the rear stairs... and jumps. He was never seen again. In 1980, an eight-year-old boy found five thousand eight hundred dollars of the ransom money, buried on a riverbank. The FBI stopped actively investigating in 2016. It's still the only unsolved airline hijacking in American history. So where did he go?",
+"images":{"skB.jpg":"File:CompositeB-FBI-1973.jpg","skA.jpg":"File:D.B. Cooper FBI Composite A.jpg","money.jpg":"File:Money stolen by D. B. Cooper.jpg","poster.jpg":"File:DB Cooper Wanted Poster.jpg","jet1.jpg":"File:Northwest Orient Airlines Boeing 727-251 N274US at Fort Lauderdale Int'l Airport, 31 January 1970.jpg","jet2.jpg":"File:Boeing 727-51, Northwest Orient Airlines JP5948521.jpg"},
+"shots":[
+{"t":0,"type":"slam","p":{"bg":"img/jet1.jpg","lines":["NOV 24","1971"],"sub":"PORTLAND, OREGON"}},
+{"at":"A man in","type":"card","p":{"img":"img/skA.jpg","tag":"\"DAN COOPER\""}},
+{"at":"Calm","type":"card","p":{"img":"img/skB.jpg","z1":1.35,"fy":0.35}},
+{"at":"Orders a bourbon","type":"slam","p":{"lines":["BOURBON"],"sub":"& SODA"}},
+{"at":"Then he hands","type":"note","p":{"text":["I HAVE","A BOMB"],"rt_at":"has a bomb"}},
+{"at":"His demands","type":"counter","p":{"val":200000,"label":"RANSOM DEMANDED","prefix":"$"}},
+{"at":"and four parachutes","type":"chutes","p":{}},
+{"at":"In Seattle","type":"photo","p":{"img":"img/jet1.jpg","fx":0.45,"fy":0.6,"z0":1.0,"z1":1.4,"tag":"SEATTLE-TACOMA"}},
+{"at":"and sends the plane","type":"photo","p":{"img":"img/jet2.jpg","fx":0.5,"fy":0.55,"z0":1.1,"z1":1.5,"night":1}},
+{"at":"Somewhere over","type":"jump","p":{"jt_at":"jumps"}},
+{"at":"He was never","type":"card","p":{"img":"img/poster.jpg","stampT":"NEVER FOUND","st_at":"seen again"}},
+{"at":"In 1980","type":"slam","p":{"lines":["1980"],"sub":"COLUMBIA RIVER"}},
+{"at":"an eight-year-old","type":"photo","p":{"img":"img/money.jpg","fx":0.5,"fy":0.5,"z0":1.0,"z1":1.5,"cnt":5800,"tag":"FBI EVIDENCE"}},
+{"at":"The FBI stopped","type":"card","p":{"img":"img/poster.jpg","stampT":"CASE INACTIVE: 2016","st_at":"in 2016"}},
+{"at":"It's still","type":"slam","p":{"lines":["ONLY","UNSOLVED","HIJACKING"],"sub":"IN U.S. AIRLINE HISTORY","stag":1}},
+{"at":"So where","type":"card","p":{"img":"img/skB.jpg","z1":1.6,"fy":0.3,"q":"WHERE DID HE GO?","sfx":"meme_huh","sfx_off":0.6}}
+]}
