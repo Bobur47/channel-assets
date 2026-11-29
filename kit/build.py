@@ -6,17 +6,25 @@ H={'User-Agent':'ChannelAssetsBot/1.0 (github actions render)'}
 def wm(title):
     for k in range(5):
         try:
-            r=requests.get('https://commons.wikimedia.org/w/api.php',params={'action':'query','titles':title,'prop':'imageinfo','iiprop':'url','iiurlwidth':1600,'format':'json'},headers=H,timeout=30).json()
-            ii=list(r['query']['pages'].values())[0]['imageinfo'][0];return ii.get('thumburl') or ii['url']
+            r=requests.get('https://commons.wikimedia.org/w/api.php',params={'action':'query','titles':title,'prop':'imageinfo','iiprop':'url|size','iiurlwidth':1600,'format':'json'},headers=H,timeout=30).json()
+            ii=list(r['query']['pages'].values())[0]['imageinfo'][0];return [u for u in ([ii.get('thumburl')] if ii.get('width',0)>1600 else [])+[ii['url']] if u]
         except Exception as e: time.sleep(3+3*k)
     raise SystemExit('no image '+title)
 for name,src in job.get('images',{}).items():
-    url=wm(src) if src.startswith('File:') else src
-    for k in range(5):
-        rr=requests.get(url,headers=H,timeout=60)
-        if rr.status_code==200 and len(rr.content)>5000: open(f'{wd}/img/{name}','wb').write(rr.content);break
-        time.sleep(4+4*k)
-    else: raise SystemExit('download failed '+name)
+    urls=wm(src) if src.startswith('File:') else [src]
+    ok=False
+    for k in range(6):
+        url=urls[k%len(urls)]
+        try:
+            rr=requests.get(url,headers=H,timeout=60)
+            if rr.status_code==200 and len(rr.content)>5000:
+                open(f'{wd}/img/{name}','wb').write(rr.content);ok=True;break
+            print('retry',name,rr.status_code,url[:90])
+        except Exception as e: print('err',e)
+        time.sleep(5+5*k)
+    if not ok: raise SystemExit('download failed '+name)
+    from PIL import Image
+    im=Image.open(f'{wd}/img/{name}').convert('RGB');im.thumbnail((1800,1800));im.save(f'{wd}/img/{name}',quality=90)
     time.sleep(1.5)
 async def tts():
     c=edge_tts.Communicate(job['script'],job.get('voice','en-US-AndrewNeural'),rate=job.get('rate','+8%'),boundary='WordBoundary')
