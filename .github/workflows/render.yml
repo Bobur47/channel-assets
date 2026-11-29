@@ -1,0 +1,30 @@
+name: render-short
+on:
+  push:
+    paths: ['jobs/*.json']
+  workflow_dispatch:
+    inputs:
+      job: {description: 'path to job json', required: true}
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q edge-tts numpy soundfile requests playwright imageio-ffmpeg && python -m playwright install --with-deps chromium
+      - name: build
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          if [ -n "${{ github.event.inputs.job }}" ]; then FILES="${{ github.event.inputs.job }}"; else FILES=$(git diff --name-only HEAD~1 HEAD -- 'jobs/*.json'); fi
+          for f in $FILES; do
+            [ -f "$f" ] || continue
+            id=$(python -c "import json,sys;print(json.load(open('$f'))['id'])")
+            python kit/build.py "$f"
+            gh release delete "$id" -y --cleanup-tag || true
+            gh release create "$id" out/$id.mp4 out/$id.plan.json out/$id.sheet.jpg --title "$id" --notes "auto render"
+          done
