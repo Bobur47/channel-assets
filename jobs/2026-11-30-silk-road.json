@@ -3,11 +3,11 @@
  "header": "SILK ROAD",
  "script": "In 2011, a hidden website opened on the dark web. Silk Road. Anonymous sellers, anonymous buyers, everything paid in bitcoin. The U.S. government says it moved about one point two billion dollars. Its creator hid behind one name: altoid. But in October 2011, altoid posted a job ad on a bitcoin forum, looking for an IT pro. And he signed it... rossulbricht at gmail dot com. His real name. In 2013, an IRS investigator found that old post. On October first, agents grabbed Ross Ulbricht's laptop in a San Francisco library. Open. Logged in. Two life sentences. In 2025, a pardon. All because of one email.",
  "images": {
-  "laptop.jpg": "File:Close-up of a Bitcoin physical coin in a womans hand and a laptop on her lap.jpg",
-  "coin.png": "File:Physical Bitcoin 2011 Casascius 1 Bitcoin Coin Token.png",
-  "irs.jpg": "File:IRS-CI SA Conducting Investigation.jpg",
-  "lib1.jpg": "File:Glen Park Branch Library (27662864711).jpg",
-  "lib2.jpg": "File:Glen Park Branch Library (27459485380).jpg"
+  "laptop.jpg": "repo:2026-11-30/silk/laptop.jpg",
+  "coin.jpg": "repo:2026-11-30/silk/coin.jpg",
+  "irs.jpg": "repo:2026-11-30/silk/irs.jpg",
+  "lib1.jpg": "repo:2026-11-30/silk/lib1.jpg",
+  "lib2.jpg": "repo:2026-11-30/silk/lib2.jpg"
  },
  "shots": [
   {
@@ -50,7 +50,7 @@
    "at": "Anonymous sellers",
    "type": "photo",
    "p": {
-    "img": "img/coin.png",
+    "img": "img/coin.jpg",
     "fx": 0.5,
     "fy": 0.5,
     "z0": 1.0,
