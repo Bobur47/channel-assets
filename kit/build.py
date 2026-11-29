@@ -11,12 +11,15 @@ def wm(title):
         except Exception as e: time.sleep(3+3*k)
     raise SystemExit('no image '+title)
 for name,src in job.get('images',{}).items():
+    if src.startswith('repo:'):
+        shutil.copy(os.path.join(os.path.dirname(KIT),src[5:]),f'{wd}/img/{name}');continue
     urls=wm(src) if src.startswith('File:') else [src]
     ok=False
     for k in range(6):
         url=urls[k%len(urls)]
         try:
             rr=requests.get(url,headers=H,timeout=60)
+            if rr.status_code==429: time.sleep(20)
             if rr.status_code==200 and len(rr.content)>5000:
                 open(f'{wd}/img/{name}','wb').write(rr.content);ok=True;break
             print('retry',name,rr.status_code,url[:90])
