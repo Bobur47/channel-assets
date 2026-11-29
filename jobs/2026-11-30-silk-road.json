@@ -90,21 +90,23 @@
   },
   {
    "at": "looking for an",
-   "type": "note",
+   "type": "slam",
    "p": {
-    "text": [
-     "HIRING:",
+    "lines": [
+     "WANTED:",
      "IT PRO"
     ],
-    "rt_at": "IT pro"
+    "sub": "POSTED BY \"ALTOID\""
    }
   },
   {
    "at": "And he signed",
-   "type": "redact",
+   "type": "note",
    "p": {
-    "title": "FORUM POST // OCT 11, 2011",
-    "reveal": "REAL NAME",
+    "text": [
+     "ROSSULBRICHT",
+     "@GMAIL.COM"
+    ],
     "rt_at": "gmail dot com"
    }
   },
@@ -113,10 +115,9 @@
    "type": "slam",
    "p": {
     "lines": [
-     "@GMAIL",
-     "DOT COM"
+     "HIS REAL",
+     "NAME"
     ],
-    "sub": "ROSSULBRICHT",
     "stag": 1
    }
   },
@@ -142,11 +143,11 @@
    "at": "On October first",
    "type": "photo",
    "p": {
-    "img": "img/lib1.jpg",
+    "img": "img/lib2.jpg",
     "fx": 0.5,
-    "fy": 0.5,
+    "fy": 0.45,
     "z0": 1.0,
-    "z1": 1.35,
+    "z1": 1.3,
     "tag": "SAN FRANCISCO LIBRARY"
    }
   },
@@ -154,12 +155,13 @@
    "at": "agents grabbed",
    "type": "photo",
    "p": {
-    "img": "img/lib2.jpg",
+    "img": "img/laptop.jpg",
     "fx": 0.5,
-    "fy": 0.5,
-    "z0": 1.1,
-    "z1": 1.6,
-    "ring": 1
+    "fy": 0.35,
+    "z0": 1.2,
+    "z1": 1.7,
+    "ring": 1,
+    "night": 1
    }
   },
   {
