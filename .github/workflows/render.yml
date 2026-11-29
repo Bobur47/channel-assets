@@ -16,7 +16,7 @@ jobs:
         with: {fetch-depth: 2}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: pip install -q edge-tts numpy soundfile requests playwright imageio-ffmpeg && python -m playwright install --with-deps chromium
+      - run: pip install -q edge-tts numpy soundfile requests playwright imageio-ffmpeg pillow && python -m playwright install --with-deps chromium
       - name: build
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
