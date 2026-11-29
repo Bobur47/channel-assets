@@ -1,0 +1,211 @@
+{
+ "id": "2026-11-30-silk-road",
+ "header": "SILK ROAD",
+ "script": "In 2011, a hidden website opened on the dark web. Silk Road. Anonymous sellers, anonymous buyers, everything paid in bitcoin. The U.S. government says it moved about one point two billion dollars. Its creator hid behind one name: altoid. But in October 2011, altoid posted a job ad on a bitcoin forum, looking for an IT pro. And he signed it... rossulbricht at gmail dot com. His real name. In 2013, an IRS investigator found that old post. On October first, agents grabbed Ross Ulbricht's laptop in a San Francisco library. Open. Logged in. Two life sentences. In 2025, a pardon. All because of one email.",
+ "images": {
+  "laptop.jpg": "File:Close-up of a Bitcoin physical coin in a womans hand and a laptop on her lap.jpg",
+  "coin.png": "File:Physical Bitcoin 2011 Casascius 1 Bitcoin Coin Token.png",
+  "irs.jpg": "File:IRS-CI SA Conducting Investigation.jpg",
+  "lib1.jpg": "File:Glen Park Branch Library (27662864711).jpg",
+  "lib2.jpg": "File:Glen Park Branch Library (27459485380).jpg"
+ },
+ "shots": [
+  {
+   "t": 0,
+   "type": "slam",
+   "p": {
+    "bg": "img/laptop.jpg",
+    "lines": [
+     "ONE",
+     "EMAIL"
+    ],
+    "sub": "TOOK DOWN A $1.2 BILLION EMPIRE"
+   }
+  },
+  {
+   "at": "a hidden website",
+   "type": "photo",
+   "p": {
+    "img": "img/laptop.jpg",
+    "fx": 0.55,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.4,
+    "tag": "THE DARK WEB",
+    "night": 1
+   }
+  },
+  {
+   "at": "Silk Road. Anonymous",
+   "type": "slam",
+   "p": {
+    "lines": [
+     "SILK",
+     "ROAD"
+    ],
+    "glitch": 1
+   }
+  },
+  {
+   "at": "Anonymous sellers",
+   "type": "photo",
+   "p": {
+    "img": "img/coin.png",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.4,
+    "tag": "PAID IN BITCOIN"
+   }
+  },
+  {
+   "at": "The U.S. government",
+   "type": "counter",
+   "p": {
+    "val": 1200000000,
+    "prefix": "$",
+    "label": "IN SALES (U.S. GOVERNMENT)"
+   }
+  },
+  {
+   "at": "Its creator",
+   "type": "slam",
+   "p": {
+    "lines": [
+     "\"ALTOID\""
+    ],
+    "sub": "THE ONLY NAME HE USED"
+   }
+  },
+  {
+   "at": "But in October",
+   "type": "slam",
+   "p": {
+    "lines": [
+     "OCT",
+     "2011"
+    ],
+    "sub": "A BITCOIN FORUM"
+   }
+  },
+  {
+   "at": "looking for an",
+   "type": "note",
+   "p": {
+    "text": [
+     "HIRING:",
+     "IT PRO"
+    ],
+    "rt_at": "IT pro"
+   }
+  },
+  {
+   "at": "And he signed",
+   "type": "redact",
+   "p": {
+    "title": "FORUM POST // OCT 11, 2011",
+    "reveal": "REAL NAME",
+    "rt_at": "gmail dot com"
+   }
+  },
+  {
+   "at": "His real name",
+   "type": "slam",
+   "p": {
+    "lines": [
+     "@GMAIL",
+     "DOT COM"
+    ],
+    "sub": "ROSSULBRICHT",
+    "stag": 1
+   }
+  },
+  {
+   "at": "In 2013",
+   "type": "slam",
+   "p": {
+    "lines": [
+     "2013"
+    ],
+    "sub": "IRS CRIMINAL INVESTIGATION"
+   }
+  },
+  {
+   "at": "an IRS investigator",
+   "type": "card",
+   "p": {
+    "img": "img/irs.jpg",
+    "tag": "HE FOUND THE OLD POST"
+   }
+  },
+  {
+   "at": "On October first",
+   "type": "photo",
+   "p": {
+    "img": "img/lib1.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.35,
+    "tag": "SAN FRANCISCO LIBRARY"
+   }
+  },
+  {
+   "at": "agents grabbed",
+   "type": "photo",
+   "p": {
+    "img": "img/lib2.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.1,
+    "z1": 1.6,
+    "ring": 1
+   }
+  },
+  {
+   "at": "Open. Logged",
+   "type": "slam",
+   "p": {
+    "lines": [
+     "LOGGED",
+     "IN"
+    ],
+    "glitch": 1
+   }
+  },
+  {
+   "at": "Two life",
+   "type": "slam",
+   "p": {
+    "lines": [
+     "2 LIFE",
+     "SENTENCES"
+    ],
+    "stag": 1
+   }
+  },
+  {
+   "at": "In 2025",
+   "type": "slam",
+   "p": {
+    "lines": [
+     "2025"
+    ],
+    "sub": "PRESIDENTIAL PARDON"
+   }
+  },
+  {
+   "at": "All because",
+   "type": "photo",
+   "p": {
+    "img": "img/laptop.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.5,
+    "z1": 1.9,
+    "stampT": "ONE EMAIL",
+    "st_at": "one email"
+   }
+  }
+ ]
+}
