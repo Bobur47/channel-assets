@@ -1,6 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8">
 <style>@font-face{font-family:Anton;src:url(package/files/anton-latin-400-normal.woff2)}@font-face{font-family:JBM;src:url(jbm/package/files/jetbrains-mono-latin-400-normal.woff2)}body{margin:0;background:#000}</style></head><body>
 <canvas id="c" width="1080" height="1920"></canvas>
+<script src="three.min.js"></script><script src="s3d.js"></script>
 <script>
 const W=1080,H=1920,c=document.getElementById('c'),x=c.getContext('2d');
 const YEL='#FFD400',RED='#ff2a2a';
@@ -74,6 +75,13 @@ SH.jump=(p,lt,d,t)=>{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#
  const so=cl((t-p.jt+1.6)/0.8);x.save();x.translate(250,30);x.rotate(0.9*so);x.fillStyle='#8a8f99';x.fillRect(0,0,120,16);x.restore();x.restore();
  if(t>p.jt){const q=t-p.jt;const fx=px+340+q*30,fy=py+60+q*q*260;x.fillStyle='#111';x.strokeStyle='#ddd';x.lineWidth=3;x.beginPath();x.arc(fx,fy,18,0,7);x.fill();x.stroke();x.fillRect(fx-12,fy+16,24,50);txt('?',fx+70,fy-40,90,YEL)}
  if(t>p.jt-1.6&&t<p.jt){txt('REAR STAIRS OPEN',W/2,260,70,RED)}};
+SH.three=(p,lt,d,t)=>{const r=window.T3render(p,lt,d,t);x.drawImage(r.cv,0,0,W,H);grade(p.night);
+ if(p.names&&r.labels){p.names.forEach((s,i)=>{const L=r.labels[i];if(!L)return;const q=eo((lt-0.4-i*0.25)/0.25);if(q<=0)return;x.save();x.globalAlpha=q;x.font='46px Anton';const w=x.measureText(s).width+36;x.fillStyle=i%2?'#111':RED;x.fillRect(L[0]-w/2,L[1]-36,w,72);txt(s,L[0],L[1]+2,46,'#fff','center',false);x.restore()})}
+ if(p.tag)tagBox(p.tag,lt-0.15);
+ if(p.big){const q=lt-0.35;if(q>0){const s=1+1.8*(1-eo(q/0.18));x.save();x.translate(W/2,760);x.scale(s,s);txt(p.big,0,0,300,YEL);x.restore();if(p.bigsub)txt(p.bigsub,W/2,940,86,'#fff')}}
+ if(p.lines){const n=p.lines.length;p.lines.forEach((s,i)=>{const q=lt-i*0.18;if(q<0)return;const sc=1+1.6*(1-eo(q/0.16));const sz=fit(s,n==1?300:230,980);x.save();x.translate(W/2,780-(n-1)*sz*0.48+i*sz*0.96);x.scale(sc,sc);txt(s,0,0,sz,i==n-1&&n>1?YEL:'#fff');x.restore()});
+  if(p.sub){const q=eo((lt-0.4)/0.25);if(q>0){x.globalAlpha=q;txt(p.sub,W/2,780+n*120+60,fit(p.sub,64,940),RED);x.globalAlpha=1}}}
+ if(p.stampT)stamp(p.stampT,t-p.st,1000)};
 function captions(t){const gi=GROUPS.findIndex((g,i)=>t>=g[0].s-0.05&&(i+1>=GROUPS.length||t<GROUPS[i+1][0].s-0.05));if(gi<0)return;const g=GROUPS[gi];
  const words=g.map(w=>w.w.toUpperCase());let sz=96;x.font=sz+'px Anton';let line=words.join(' ');while(x.measureText(line).width>940&&sz>50){sz-=4;x.font=sz+'px Anton'}
  let tw=x.measureText(line).width,xs=W/2-tw/2;const Y=1180;const gq=eo((t-g[0].s+0.05)/0.12);
@@ -92,6 +100,6 @@ function render(t){const i=P.shots.findIndex(s=>t>=s.t&&t<s.e);const s=P.shots[i
  for(let k=0;k<900;k++){x.fillStyle=rnd(k+t*31)>0.5?'rgba(255,255,255,0.06)':'rgba(0,0,0,0.08)';x.fillRect(rnd(k*3+t)*W,rnd(k*5+t*2)*H,3,3)}
  x.fillStyle='rgba(255,255,255,.2)';x.fillRect(120,300,840,8);x.fillStyle=RED;x.fillRect(120,300,840*t/P.end,8);
  txt(P.title,W/2,360,44,'#fff','center',true,'JBM');
- if(!['slam','counter','chutes'].includes(s.type))captions(t)}
+ if(!['slam','counter','chutes'].includes(s.type)&&!(s.type=='three'&&(s.p.lines||s.p.big)))captions(t)}
 window.frame=(t,q)=>{render(t);return c.toDataURL('image/jpeg',q||0.88)};
 </script></body></html>
