@@ -1,0 +1,220 @@
+{
+"id": "2026-11-30-pm-alcatraz-3d",
+"header": "ALCATRAZ, 1962",
+"script": "June eleventh, 1962. Three men broke out of Alcatraz. They were never found. Frank Morris, and brothers John and Clarence Anglin. For months, they chipped away at the air vents in their cells, with a drill made from a broken vacuum cleaner motor. In their beds, they left dummy heads. Plaster, paint, and real human hair. The guards walked right past them. They climbed thirty feet of pipes to the roof, slid down a smokestack, and pushed off in a raft made from more than fifty raincoats. A fourth man got stuck in his cell. Searchers found pieces of a paddle and a homemade life vest. Nothing else. The case is still open. Did they make it?",
+"images": {
+"dummy.jpg": "repo:assets/alcatraz/dummy.jpg",
+"heads.jpg": "repo:assets/alcatraz/heads.jpg",
+"morris.jpg": "repo:assets/alcatraz/morris.jpg",
+"wanted.jpg": "repo:assets/alcatraz/wanted.jpg",
+"vent.jpg": "repo:assets/alcatraz/vent.jpg",
+"aerial.jpg": "repo:assets/alcatraz/aerial.jpg"
+},
+"shots": [
+{
+"t": 0,
+"type": "three",
+"p": {
+"scene": "island",
+"cam": "wide",
+"lines": [
+"3 MEN",
+"VANISHED"
+],
+"sub": "ALCATRAZ, JUNE 1962"
+}
+},
+{
+"at": "Three men broke",
+"type": "photo",
+"p": {
+"img": "img/aerial.jpg",
+"fx": 0.5,
+"fy": 0.5,
+"z0": 1.0,
+"z1": 1.35,
+"tag": "ALCATRAZ ISLAND"
+}
+},
+{
+"at": "never found",
+"type": "three",
+"p": {
+"scene": "raft",
+"mode": "far",
+"lines": [
+"NEVER",
+"FOUND"
+]
+}
+},
+{
+"at": "Frank Morris",
+"type": "three",
+"p": {
+"scene": "lineup",
+"names": [
+"FRANK MORRIS",
+"JOHN ANGLIN",
+"CLARENCE ANGLIN"
+]
+}
+},
+{
+"at": "Clarence Anglin",
+"type": "card",
+"p": {
+"img": "img/wanted.jpg",
+"tag": "FBI WANTED POSTER, 1962",
+"z1": 1.15
+}
+},
+{
+"at": "For months",
+"type": "three",
+"p": {
+"scene": "cell",
+"mode": "dig",
+"tag": "FOR MONTHS"
+}
+},
+{
+"at": "with a drill",
+"type": "photo",
+"p": {
+"img": "img/vent.jpg",
+"fx": 0.5,
+"fy": 0.5,
+"z0": 1.0,
+"z1": 1.5,
+"ring": 1,
+"tag": "CHISELED AIR VENT"
+}
+},
+{
+"at": "In their beds",
+"type": "three",
+"p": {
+"scene": "cell",
+"mode": "dummy"
+}
+},
+{
+"at": "Plaster, paint",
+"type": "card",
+"p": {
+"img": "img/dummy.jpg",
+"tag": "FOUND IN MORRIS' CELL",
+"z1": 1.2
+}
+},
+{
+"at": "real human hair",
+"type": "photo",
+"p": {
+"img": "img/heads.jpg",
+"fx": 0.5,
+"fy": 0.5,
+"z0": 1.05,
+"z1": 1.4,
+"tag": "REAL HUMAN HAIR"
+}
+},
+{
+"at": "The guards walked",
+"type": "three",
+"p": {
+"scene": "cell",
+"mode": "guard"
+}
+},
+{
+"at": "They climbed thirty",
+"type": "three",
+"p": {
+"scene": "climb",
+"big": "30 FT",
+"bigsub": "OF PIPES"
+}
+},
+{
+"at": "slid down a",
+"type": "three",
+"p": {
+"scene": "island",
+"cam": "shore",
+"tag": "DOWN TO THE SHORE"
+}
+},
+{
+"at": "pushed off in",
+"type": "three",
+"p": {
+"scene": "raft",
+"mode": "go"
+}
+},
+{
+"at": "more than fifty",
+"type": "three",
+"p": {
+"scene": "raft",
+"mode": "go",
+"big": "50+",
+"bigsub": "RAINCOATS"
+}
+},
+{
+"at": "A fourth man",
+"type": "three",
+"p": {
+"scene": "cell",
+"mode": "stuck",
+"tag": "LEFT BEHIND"
+}
+},
+{
+"at": "Searchers found",
+"type": "three",
+"p": {
+"scene": "raft",
+"mode": "search",
+"tag": "PADDLE + LIFE VEST"
+}
+},
+{
+"at": "Nothing else",
+"type": "slam",
+"p": {
+"bg": "img/aerial.jpg",
+"lines": [
+"NOTHING",
+"ELSE."
+],
+"glitch": 1
+}
+},
+{
+"at": "The case is",
+"type": "card",
+"p": {
+"img": "img/wanted.jpg",
+"stampT": "CASE OPEN",
+"st_at": "still open",
+"z1": 1.1
+}
+},
+{
+"at": "Did they make",
+"type": "three",
+"p": {
+"scene": "raft",
+"mode": "far",
+"lines": [
+"DID THEY",
+"MAKE IT?"
+]
+}
+}
+]
+}
