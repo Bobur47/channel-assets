@@ -59,6 +59,8 @@ end=round(words[-1]['s']+words[-1]['d']+job.get('end_pad',0.9),2)
 for i,s in enumerate(shots): s['e']=shots[i+1]['t'] if i+1<len(shots) else end
 json.dump({'shots':shots,'words':words,'end':end,'title':job.get('header',job.get('title',''))},open(wd+'/plan.json','w'))
 shutil.copy(f'{KIT}/v.html',wd)
+for _f in ['three.min.js','s3d.js']:
+    if os.path.exists(f'{KIT}/{_f}'):shutil.copy(f'{KIT}/{_f}',wd)
 for d in ['package','jbm']:
     if not os.path.exists(f'{wd}/{d}'):shutil.copytree(f'{KIT}/{d}',f'{wd}/{d}')
 subprocess.run([sys.executable,f'{KIT}/vr.py',wd,'video.mp4'],check=True)
