@@ -10,7 +10,7 @@ start=len([f for f in os.listdir(fr) if f.endswith('.jpg')])
 def prog(s):open(os.path.join(wd,'progress.txt'),'w').write(s)
 if start<N:
   with sync_playwright() as pw:
-    b=pw.chromium.launch(args=['--allow-file-access-from-files','--disable-web-security','--disable-dev-shm-usage','--no-sandbox','--disable-gpu'])
+    b=pw.chromium.launch(args=['--allow-file-access-from-files','--disable-web-security','--disable-dev-shm-usage','--no-sandbox','--disable-gpu','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     p=b.new_page(viewport={'width':1080,'height':1920})
     p.goto('file://'+os.path.join(wd,'v.html'));p.evaluate('async P=>{await window.init(P)}',P)
     for n in range(max(0,start-1),N):
