@@ -1,0 +1,236 @@
+{
+ "id": "2026-12-01-am-gardner-3d",
+ "header": "THE GARDNER HEIST",
+ "script": "Thirteen masterpieces. Half a billion dollars. Gone in eighty-one minutes. March eighteenth, nineteen ninety. Boston. At one twenty-four in the morning, two men dressed as police officers buzz the side door of the Isabella Stewart Gardner Museum. The night guard lets them in. Big mistake. They handcuff both guards and tie them up in the basement. Then they walk the galleries. They cut Rembrandt's only seascape right out of its frame. They take a Vermeer, The Concert. A Manet. Five Degas sketches. Then they just leave. Not one piece has ever been found. The empty frames still hang on the walls today. The reward? Ten million dollars. So where are they?",
+ "images": {
+  "storm.jpg": "repo:assets/gardner/storm.jpg",
+  "concert.jpg": "repo:assets/gardner/concert.jpg",
+  "tortoni.jpg": "repo:assets/gardner/tortoni.jpg",
+  "ext1.jpg": "repo:assets/gardner/ext1.jpg",
+  "ext2.jpg": "repo:assets/gardner/ext2.jpg",
+  "courtyard.jpg": "repo:assets/gardner/courtyard.jpg"
+ },
+ "shots": [
+  {
+   "t": 0,
+   "type": "three",
+   "p": {
+    "scene": "museum",
+    "mode": "empty",
+    "big": "13",
+    "bigsub": "MASTERPIECES STOLEN"
+   }
+  },
+  {
+   "at": "Half a billion",
+   "type": "slam",
+   "p": {
+    "bg": "img/storm.jpg",
+    "lines": [
+     "$500",
+     "MILLION"
+    ],
+    "sub": "ESTIMATED VALUE"
+   }
+  },
+  {
+   "at": "Gone in eighty-one",
+   "type": "counter",
+   "p": {
+    "val": 81,
+    "suffix": " MIN",
+    "label": "THAT'S ALL IT TOOK",
+    "bg": "img/courtyard.jpg"
+   }
+  },
+  {
+   "at": "March eighteenth",
+   "type": "photo",
+   "p": {
+    "img": "img/ext1.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.05,
+    "z1": 1.25,
+    "pan": 0.05,
+    "tag": "BOSTON \u00b7 MARCH 18, 1990",
+    "night": 1
+   }
+  },
+  {
+   "at": "At one twenty-four",
+   "type": "three",
+   "p": {
+    "scene": "museum",
+    "mode": "door",
+    "tag": "1:24 AM"
+   }
+  },
+  {
+   "at": "two men dressed",
+   "type": "slam",
+   "p": {
+    "bg": "img/ext2.jpg",
+    "lines": [
+     "DRESSED",
+     "AS POLICE"
+    ],
+    "sub": "2 MEN \u00b7 FAKE UNIFORMS",
+    "glitch": 1
+   }
+  },
+  {
+   "at": "buzz the side",
+   "type": "three",
+   "p": {
+    "scene": "museum",
+    "mode": "door",
+    "tag": "THE SIDE DOOR"
+   }
+  },
+  {
+   "at": "The night guard",
+   "type": "slam",
+   "p": {
+    "lines": [
+     "HE LET",
+     "THEM IN"
+    ],
+    "stag": 1
+   }
+  },
+  {
+   "at": "Big mistake",
+   "type": "slam",
+   "p": {
+    "lines": [
+     "BIG",
+     "MISTAKE"
+    ],
+    "glitch": 1
+   }
+  },
+  {
+   "at": "They handcuff",
+   "type": "slam",
+   "p": {
+    "bg": "img/courtyard.jpg",
+    "lines": [
+     "2 GUARDS",
+     "CUFFED"
+    ],
+    "sub": "TIED UP IN THE BASEMENT"
+   }
+  },
+  {
+   "at": "Then they walk",
+   "type": "three",
+   "p": {
+    "scene": "museum",
+    "mode": "hall",
+    "tag": "THE GALLERIES",
+    "sfx": "cin_deep_riser"
+   }
+  },
+  {
+   "at": "They cut Rembrandt's",
+   "type": "photo",
+   "p": {
+    "img": "img/storm.jpg",
+    "fx": 0.5,
+    "fy": 0.45,
+    "z0": 1.0,
+    "z1": 1.18,
+    "tag": "REMBRANDT \u00b7 1633",
+    "stampT": "CUT FROM FRAME",
+    "st_at": "out of its frame"
+   }
+  },
+  {
+   "at": "They take a Vermeer",
+   "type": "photo",
+   "p": {
+    "img": "img/concert.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.15,
+    "pan": -0.04,
+    "tag": "VERMEER \u00b7 THE CONCERT"
+   }
+  },
+  {
+   "at": "A Manet",
+   "type": "photo",
+   "p": {
+    "img": "img/tortoni.jpg",
+    "fx": 0.55,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.2,
+    "tag": "MANET \u00b7 CHEZ TORTONI"
+   }
+  },
+  {
+   "at": "Five Degas",
+   "type": "three",
+   "p": {
+    "scene": "museum",
+    "mode": "hall",
+    "big": "+5",
+    "bigsub": "DEGAS WORKS"
+   }
+  },
+  {
+   "at": "Then they just leave",
+   "type": "three",
+   "p": {
+    "scene": "museum",
+    "mode": "leave",
+    "tag": "GONE BY 2:45 AM"
+   }
+  },
+  {
+   "at": "Not one piece",
+   "type": "slam",
+   "p": {
+    "bg": "img/storm.jpg",
+    "lines": [
+     "NEVER",
+     "FOUND"
+    ],
+    "stamp": "UNSOLVED"
+   }
+  },
+  {
+   "at": "The empty frames",
+   "type": "three",
+   "p": {
+    "scene": "museum",
+    "mode": "empty",
+    "tag": "STILL EMPTY TODAY"
+   }
+  },
+  {
+   "at": "The reward",
+   "type": "counter",
+   "p": {
+    "val": 10000000,
+    "prefix": "$",
+    "label": "REWARD",
+    "bg": "img/ext1.jpg"
+   }
+  },
+  {
+   "at": "So where are",
+   "type": "slam",
+   "p": {
+    "bg": "img/concert.jpg",
+    "lines": [
+     "WHERE",
+     "ARE THEY?"
+    ]
+   }
+  }
+ ]
+}
