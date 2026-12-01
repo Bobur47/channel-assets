@@ -37,7 +37,7 @@ SH.slam=(p,lt,d,t)=>{if(p.bg){coverDraw(x,IM[p.bg],W,H,0.5,0.5,1.3+0.15*lt);x.fi
  const n=p.lines.length;let base=n==1?360:n==2?280:200;
  p.lines.forEach((s,i)=>{const q=lt-(p.stag?i*0.25:i*0.12);if(q<0)return;const sc=1+1.6*(1-eo(q/0.16));const sz=fit(s,base,980);x.save();x.translate(W/2,860-(n-1)*sz*0.48+i*sz*0.96);x.scale(sc,sc);x.globalAlpha=cl(q/0.08);txt(s,0,0,sz,i==n-1&&n>1?YEL:'#fff');x.restore()});
  if(p.sub){const q=eo((lt-0.35)/0.25);if(q>0){x.globalAlpha=q;txt(p.sub,W/2,860+n*base*0.5+40,fit(p.sub,64,940),RED,'center',true);x.globalAlpha=1}}
- if(p.stamp)stamp('REPORTED',lt-0.3,1250)};
+ if(p.stamp)stamp(typeof p.stamp=='string'?p.stamp:'REPORTED',lt-0.3,1250)};
 SH.map=(p,lt,d)=>{x.fillStyle='#e9e4d6';x.fillRect(0,0,W,H);const img=IM[p.img];const k=eio(lt/d);const z=1.15+0.9*k;
  coverDraw(x,img,W,H,0.6+0.05*k,0.32,z);x.fillStyle='rgba(0,0,0,0.15)';x.fillRect(0,0,W,H);
  const px=W*0.48,py=H*0.45,vx=W*0.6,vy=H*0.6;const q=eo((lt-0.3)/0.6);
