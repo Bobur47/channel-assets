@@ -87,6 +87,7 @@
    "p": {
     "scene": "vault",
     "mode": "sensor",
+    "cover": 1,
     "tag": "BEATEN IN ONE WEEKEND"
    }
   },
@@ -150,8 +151,7 @@
    "p": {
     "scene": "vault",
     "mode": "dump",
-    "tag": "TRASH DUMPED IN A FOREST",
-    "night": 1
+    "tag": "TRASH DUMPED IN A FOREST"
    }
   },
   {
