@@ -1,0 +1,236 @@
+{
+ "id": "2026-12-02-am-antwerp-sandwich",
+ "header": "THE ANTWERP HEIST",
+ "script": "A half-eaten sandwich took down a hundred-million-dollar heist. Antwerp, two thousand three. Two floors underground: a vault with heat sensors, radar, and magnetic alarms. In one weekend, thieves beat all of it. Over a hundred safe deposit boxes, cracked open. Diamonds, gold, jewelry. Over one hundred million dollars. Then they made one mistake. They dumped their trash in a forest. The landowner called the police. Inside was a salami sandwich, half eaten. The DNA led to Leonardo Notarbartolo. Ten years in prison. But most of the diamonds were never found. So where are they?",
+ "images": {
+  "street.jpg": "repo:assets/antwerp/street.jpg",
+  "rough.jpg": "repo:assets/antwerp/rough.jpg",
+  "sandwich.jpg": "repo:assets/antwerp/sandwich.jpg",
+  "boxes.jpg": "repo:assets/antwerp/boxes.jpg",
+  "boxes2.jpg": "repo:assets/antwerp/boxes2.jpg",
+  "station.jpg": "repo:assets/antwerp/station.jpg"
+ },
+ "shots": [
+  {
+   "t": 0,
+   "type": "three",
+   "p": {
+    "scene": "vault",
+    "mode": "sandwich",
+    "lines": [
+     "THIS",
+     "SANDWICH"
+    ],
+    "sub": "TOOK DOWN A $100M HEIST"
+   }
+  },
+  {
+   "at": "Antwerp, two",
+   "type": "photo",
+   "p": {
+    "img": "img/station.jpg",
+    "fx": 0.5,
+    "fy": 0.45,
+    "z0": 1.05,
+    "z1": 1.25,
+    "pan": 0.04,
+    "tag": "ANTWERP, BELGIUM"
+   }
+  },
+  {
+   "at": "two thousand three",
+   "type": "photo",
+   "p": {
+    "img": "img/street.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.05,
+    "z1": 1.22,
+    "tag": "DIAMOND DISTRICT · FEB 2003",
+    "night": 1
+   }
+  },
+  {
+   "at": "Two floors underground",
+   "type": "three",
+   "p": {
+    "scene": "vault",
+    "mode": "door",
+    "tag": "2 FLOORS UNDERGROUND"
+   }
+  },
+  {
+   "at": "heat sensors",
+   "type": "three",
+   "p": {
+    "scene": "vault",
+    "mode": "sensor",
+    "tag": "HEAT SENSORS"
+   }
+  },
+  {
+   "at": "radar, and magnetic",
+   "type": "slam",
+   "p": {
+    "bg": "img/boxes2.jpg",
+    "lines": [
+     "RADAR.",
+     "MAGNETS."
+    ],
+    "sub": "ALARMS EVERYWHERE",
+    "glitch": 1
+   }
+  },
+  {
+   "at": "In one weekend",
+   "type": "three",
+   "p": {
+    "scene": "vault",
+    "mode": "sensor",
+    "tag": "BEATEN IN ONE WEEKEND"
+   }
+  },
+  {
+   "at": "Over a hundred safe",
+   "type": "three",
+   "p": {
+    "scene": "vault",
+    "mode": "boxes",
+    "big": "100+",
+    "bigsub": "BOXES CRACKED"
+   }
+  },
+  {
+   "at": "cracked open",
+   "type": "photo",
+   "p": {
+    "img": "img/boxes.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.2,
+    "pan": -0.04,
+    "tag": "SAFE DEPOSIT BOXES"
+   }
+  },
+  {
+   "at": "Diamonds, gold",
+   "type": "three",
+   "p": {
+    "scene": "vault",
+    "mode": "gems",
+    "tag": "DIAMONDS · GOLD · JEWELRY"
+   }
+  },
+  {
+   "at": "Over one hundred million",
+   "type": "counter",
+   "p": {
+    "val": 100000000,
+    "prefix": "$",
+    "label": "STOLEN (EST.)",
+    "bg": "img/rough.jpg"
+   }
+  },
+  {
+   "at": "Then they made",
+   "type": "slam",
+   "p": {
+    "lines": [
+     "ONE",
+     "MISTAKE"
+    ],
+    "glitch": 1,
+    "sfx": "cin_deep_riser"
+   }
+  },
+  {
+   "at": "They dumped their trash",
+   "type": "three",
+   "p": {
+    "scene": "vault",
+    "mode": "dump",
+    "tag": "TRASH DUMPED IN A FOREST",
+    "night": 1
+   }
+  },
+  {
+   "at": "The landowner",
+   "type": "three",
+   "p": {
+    "scene": "vault",
+    "mode": "found",
+    "tag": "NEXT MORNING"
+   }
+  },
+  {
+   "at": "Inside was a salami",
+   "type": "photo",
+   "p": {
+    "img": "img/sandwich.jpg",
+    "fx": 0.38,
+    "fy": 0.3,
+    "z0": 1.1,
+    "z1": 1.35,
+    "tag": "A SALAMI SANDWICH"
+   }
+  },
+  {
+   "at": "half eaten",
+   "type": "three",
+   "p": {
+    "scene": "vault",
+    "mode": "sandwich",
+    "stampT": "EVIDENCE",
+    "st_at": "half eaten"
+   }
+  },
+  {
+   "at": "The DNA led",
+   "type": "slam",
+   "p": {
+    "bg": "img/street.jpg",
+    "lines": [
+     "DNA",
+     "MATCH"
+    ],
+    "sub": "LEONARDO NOTARBARTOLO",
+    "stag": 1
+   }
+  },
+  {
+   "at": "Ten years in",
+   "type": "counter",
+   "p": {
+    "val": 10,
+    "suffix": " YEARS",
+    "label": "IN PRISON",
+    "bg": "img/station.jpg"
+   }
+  },
+  {
+   "at": "But most of the",
+   "type": "slam",
+   "p": {
+    "bg": "img/rough.jpg",
+    "lines": [
+     "NEVER",
+     "FOUND"
+    ],
+    "stamp": "MISSING"
+   }
+  },
+  {
+   "at": "So where are",
+   "type": "three",
+   "p": {
+    "scene": "vault",
+    "mode": "gems",
+    "lines": [
+     "WHERE",
+     "ARE THEY?"
+    ]
+   }
+  }
+ ]
+}
