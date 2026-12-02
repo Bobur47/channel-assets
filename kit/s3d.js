@@ -229,7 +229,7 @@ S.cipher={build(){const sc=new T.Scene();sc.background=new T.Color(0x060708);sc.
 function thief(){const p=person({shirt:0x1b1c20,pants:0x121316,hair:0x111111,skin:0xc99a78});const h=p.userData.head;
  const b=new T.Mesh(new T.SphereGeometry(0.185,14,10,0,Math.PI*2,0,Math.PI*0.55),M(0x0d0d0f));b.position.y=0.03;h.add(b);
  const g=new T.Mesh(new T.BoxGeometry(0.14,0.03,0.1),M(0x222222));return p}
-function gem(s,col){const m=new T.Mesh(new T.OctahedronGeometry(s,0),new T.MeshStandardMaterial({color:col||0xd6efff,metalness:0.9,roughness:0.05,emissive:0x1a2a33,flatShading:true}));m.scale.y=0.8;return m}
+function gem(s,col){const m=new T.Mesh(new T.OctahedronGeometry(s,0),new T.MeshStandardMaterial({color:col||0x9fdcff,metalness:0.9,roughness:0.05,emissive:0x203850,flatShading:true}));m.scale.y=0.8;return m}
 function biteShape(L,W){const s=new T.Shape();s.moveTo(-L/2,-W/2);s.lineTo(L/2-0.05,-W/2);s.absarc(L/2-0.02,-W/4,0.16,-Math.PI/2,Math.PI/2,true);s.lineTo(L/2+0.02,0.02);s.absarc(L/2-0.06,W/4,0.17,-Math.PI/2,Math.PI/2,true);s.lineTo(L/2-0.1,W/2);s.lineTo(-L/2,W/2);s.closePath();return s}
 function tex(fn,w=256,h=256){const cv=document.createElement('canvas');cv.width=w;cv.height=h;fn(cv.getContext('2d'),w,h);const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;return t}
 S.vault={build(){const sc=new T.Scene();sc.background=new T.Color(0x07080a);sc.fog=new T.Fog(0x07080a,9,34);
@@ -280,7 +280,7 @@ S.vault={build(){const sc=new T.Scene();sc.background=new T.Color(0x07080a);sc.f
   const th2=[thief(),thief()];th2.forEach(q=>DR.add(q));
   // ===== gems on velvet =====
   const GM=new T.Group();sc.add(GM);
-  const vel=new T.Mesh(new T.PlaneGeometry(12,12),M(0x14060c,{roughness:1}));vel.rotation.x=-Math.PI/2;GM.add(vel);
+  const vel=new T.Mesh(new T.PlaneGeometry(12,12),M(0x060a18,{roughness:1}));vel.rotation.x=-Math.PI/2;GM.add(vel);
   const gl=[];for(let i=0;i<90;i++){const a=rnd(i)*6.28,rr=Math.pow(rnd(i+40),0.6)*1.6;const g=gem(0.06+rnd(i+3)*0.07,rnd(i+9)<0.15?0xffe9a8:0xeef9ff);g.position.set(Math.cos(a)*rr,0.08+rnd(i+5)*0.25*(1.6-rr),Math.sin(a)*rr);g.rotation.set(rnd(i+1)*3,rnd(i+2)*3,rnd(i+4)*3);GM.add(g);gl.push(g)}
   GM.add(new T.HemisphereLight(0x9ab0ff,0x050505,0.6));const gs=new T.SpotLight(0xffffff,90,14,0.4,0.6,1.1);gs.position.set(0,6,2);gs.target.position.set(0,0,0);GM.add(gs,gs.target);
   const gp=[new T.PointLight(0x80c8ff,30,6,1.5),new T.PointLight(0xffd080,24,6,1.5)];gp.forEach(q=>GM.add(q));
@@ -317,7 +317,7 @@ S.vault={build(){const sc=new T.Scene();sc.background=new T.Color(0x07080a);sc.f
   return {sc,c:cam(46),VA,DR,GM,FO,SW,tent,doors,gemsIn,th,fls,shield,led,scan,red,hinge,wheel,dial,glow,hole,th2,gl,gs,gp,hw,bags,papers,dumper,torch,ttg,fh,fm}},
  upd(o,lt,d,t,p){const k=eio(lt/d);const m=p.mode||'boxes';
   const G={door:'DR',sensor:'VA',boxes:'VA',gems:'GM',dump:'FO',sandwich:'FO',found:'FO'}[m];['VA','DR','GM','FO'].forEach(n=>o[n].visible=n==G);
-  if(G=='FO'){const day=m!='dump';o.sc.background.set(day?0x6a7480:0x0a1428);o.sc.fog=new T.Fog(day?0x6a7480:0x0a1428,8,day?40:30);o.fh.intensity=day?2.2:1.7;o.fm.intensity=day?2.4:1.6;
+  if(G=='FO'){const day=m!='dump';o.sc.background.set(day?0x6a7480:0x0a1428);o.sc.fog=new T.Fog(day?0x6a7480:0x0a1428,8,day?40:30);o.fh.intensity=day?2.2:2.6;o.fm.intensity=day?2.4:2.4;
    o.hw.forEach((c,i)=>{c.position.x=-30+((i*4+t*14)%56);c.visible=!day});
    const sw=m!='dump';o.SW.visible=sw;o.tent.visible=m=='sandwich';
    if(m=='dump'){const u=o.dumper;u.visible=true;walk(u,t*6,0.55);u.position.set(lerp(-4,1.2,k),0,-1.0);u.rotation.y=Math.PI/2-0.2;u.userData.aR.rotation.x=-0.3;
@@ -332,12 +332,12 @@ S.vault={build(){const sc=new T.Scene();sc.background=new T.Color(0x07080a);sc.f
   if(m=='door'){const a=-eio(cl((lt-0.15)/(d*0.8)))*1.25;o.hinge.rotation.y=a;o.wheel.rotation.z=-lt*2.2;o.dial.rotation.y=lt*3;o.glow.intensity=25*cl(-a);
    o.th2.forEach((q,i)=>{q.position.set(-2.3+i*0.9,0,1.2+i*0.6);q.rotation.y=Math.PI*0.75;const u=q.userData;u.aR.rotation.x=-1.1;u.aL.rotation.x=-0.2;walk(q,t*0.5+i,0.05)});
    o.c.position.copy(lv([-3.8,2.5,8.4],[-3.0,2.3,7.2],k));o.c.lookAt(0.2,2.0,-0.6);return}
-  if(m=='gems'){o.gl.forEach((g,i)=>{g.rotation.y=rnd(i)*6+t*0.6*(i%2?1:-1);const sp=rnd(i*3+Math.floor(t*8));g.material.emissive.setRGB(sp>0.93?0.9:0.05,sp>0.93?0.95:0.08,sp>0.93?1:0.14)});
+  if(m=='gems'){o.gl.forEach((g,i)=>{g.rotation.y=rnd(i)*6+t*0.6*(i%2?1:-1);const sp=rnd(i*3+Math.floor(t*8));g.material.emissive.setRGB(sp>0.9?0.9:0.1,sp>0.9?0.95:0.2,sp>0.9?1:0.35)});
    o.gp[0].position.set(Math.cos(t*1.5)*2,1.2,Math.sin(t*1.5)*2);o.gp[1].position.set(Math.cos(t*1.5+3)*2,1.0,Math.sin(t*1.5+3)*2);
    const a=lt*0.25;o.c.position.set(Math.sin(a)*lerp(3.6,2.7,k),lerp(2.4,1.8,k),Math.cos(a)*lerp(3.6,2.7,k));o.c.lookAt(0,0.25,0);return}
   // vault interior
   const sens=m=='sensor';
-  const cov=sens?eio(cl((lt-0.3)/0.9)):1;o.shield.position.set(lerp(-1.4,0,cov),lerp(-0.7,0,cov),0.45);o.shield.visible=sens||true;
+  const cov=sens?(p.cover?eio(cl((lt-0.4)/0.8)):0):1;o.shield.position.set(lerp(-1.4,0,cov),lerp(-0.7,0,cov),0.45);o.shield.visible=cov>0.02;
   const on=sens?(cov<0.95):false;o.led.visible=on&&Math.sin(t*14)>-0.3;o.scan.visible=on;o.red.intensity=on?6:0;
   const open=m=='boxes'?k:0;
   o.doors.forEach(q=>{const u=q.userData;const s=cl((open*1.6-u.o)/0.35);q.rotation.y=-eio(s)*1.9});
