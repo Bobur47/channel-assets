@@ -557,7 +557,7 @@ S.cat={build(){const sc=new T.Scene();sc.background=new T.Color(0x1a1830);sc.fog
   o.sc.background.set(G=='ST'?0x1a1830:G=='IC'?0xd8d4ca:0x101010);o.sc.fog=new T.Fog(o.sc.background.getHex(),14,G=='ST'?70:40);o.c.fov=46;
   if(G=='ST'){const kc=o.kitty;o.w303.material.color.set(m=='building'?(Math.sin(t*3)>-0.6?0xffd890:0xffa850):0xffc878);
    if(m=='hero'){o.wom.visible=o.man.visible=false;kc.position.set(0,0.12,0);kc.rotation.y=0.35;sitCat(kc);catAnim(kc,t,0);o.bowl.position.set(0.55,0.12,0.45);
-    const a=0.9+lt*0.15;const r=lerp(3.4,2.3,k);o.c.position.set(Math.sin(a)*r*0.6,lerp(1.1,0.75,k),Math.cos(a)*r);o.c.lookAt(0.1,0.5,0.1)}
+    const a=0.9+lt*0.15;const r=lerp(3.4,3.0,k);o.c.position.set(Math.sin(a)*r*0.6,lerp(1.3,1.1,k),Math.cos(a)*r);o.c.lookAt(0.1,0.95,0.1)}
    else if(m=='feed'){o.wom.visible=o.man.visible=true;const kc2=kc;kc2.userData.body.rotation.x=0;kc2.userData.body.position.set(0,0.3,0);kc2.userData.legs.forEach((l,i)=>{l.position.y=0.25});kc2.userData.head.position.set(0,0.5,0.3);
     o.wom.position.set(0.85,0.12,0.6);o.wom.rotation.y=-Math.PI/2-0.2;walk(o.wom,0,0);{const u=o.wom.userData;u.body.rotation.x=0.55;u.aR.rotation.x=-0.9+0.1*Math.sin(t*2);u.aL.rotation.x=-0.5;u.head.rotation.x=-0.2}
     o.bowl.position.set(0.25,0.12,0.75);const wk=cl(k*1.4);kc2.position.set(lerp(-2.2,-0.2,wk),0.12,lerp(0.2,0.7,wk));kc2.rotation.y=Math.PI/2-0.15;catAnim(kc2,t,wk<0.98?9:0);if(wk>=0.98){kc2.userData.head.rotation.x=0.5}else kc2.userData.head.rotation.x=0;
