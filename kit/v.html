@@ -100,6 +100,7 @@ function render(t){const i=P.shots.findIndex(s=>t>=s.t&&t<s.e);const s=P.shots[i
  for(let k=0;k<900;k++){x.fillStyle=rnd(k+t*31)>0.5?'rgba(255,255,255,0.06)':'rgba(0,0,0,0.08)';x.fillRect(rnd(k*3+t)*W,rnd(k*5+t*2)*H,3,3)}
  x.fillStyle='rgba(255,255,255,.2)';x.fillRect(120,300,840,8);x.fillStyle=RED;x.fillRect(120,300,840*t/P.end,8);
  txt(P.title,W/2,360,44,'#fff','center',true,'JBM');
- if(!['slam','counter','chutes'].includes(s.type)&&!(s.type=='three'&&(s.p.lines||s.p.big)))captions(t)}
+ if(!['slam','counter','chutes'].includes(s.type)&&!(s.type=='three'&&(s.p.lines||s.p.big)))captions(t);
+ if(s.p.credit){x.save();x.font='26px JBM';x.textAlign='right';x.textBaseline='alphabetic';x.shadowColor='#000';x.shadowBlur=8;x.fillStyle='rgba(255,255,255,0.85)';x.fillText(s.p.credit,W-124,1268);x.restore()}}
 window.frame=(t,q)=>{render(t);return c.toDataURL('image/jpeg',q||0.88)};
 </script></body></html>
