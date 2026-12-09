@@ -1,0 +1,210 @@
+{
+"id": "2026-12-09-pm-scream-heist",
+"header": "THE SCREAM 1994",
+"voice": "en-US-AndrewNeural",
+"rate": "+8%",
+"script": "They stole the world's most famous scream in under a minute. February twelfth, nineteen ninety four. Norway is watching the Winter Olympics open. That morning in Oslo, two men lean a ladder on the National Gallery. Smash a window. Cut the wire. Grab The Scream. About fifty seconds. And they leave a note. Thanks for the poor security. Then a ransom demand arrives. Norway refuses to pay. Instead, a British detective poses as a rich buyer from the Getty Museum. The thieves take the bait. May seventh. A hotel south of Oslo. The painting is back, undamaged. So who got the last laugh?",
+"images": {
+"scream.jpg": "repo:assets/scream/scream.jpg",
+"gallery_old.jpg": "repo:assets/scream/gallery_old.jpg",
+"street.jpg": "repo:assets/scream/street.jpg",
+"medals.jpg": "repo:assets/scream/medals.jpg",
+"asgard.jpg": "repo:assets/scream/asgard.jpg"
+},
+"shots": [
+{
+"t": 0,
+"type": "three",
+"p": {
+"scene": "museum",
+"mode": "empty",
+"lines": [
+"50 SECONDS",
+"THE SCREAM"
+],
+"sub": "STOLEN · OSLO 1994"
+}
+},
+{
+"at": "February twelfth",
+"type": "photo",
+"p": {
+"img": "img/medals.jpg",
+"fx": 0.45,
+"fy": 0.5,
+"z0": 1.05,
+"z1": 1.3,
+"tag": "LILLEHAMMER 1994 MEDALS"
+}
+},
+{
+"at": "Norway is watching",
+"type": "slam",
+"p": {
+"bg": "img/medals.jpg",
+"lines": [
+"OLYMPICS",
+"DAY ONE"
+],
+"sub": "FEBRUARY 12, 1994",
+"stag": 1
+}
+},
+{
+"at": "That morning in",
+"type": "photo",
+"p": {
+"img": "img/street.jpg",
+"fx": 0.4,
+"fy": 0.5,
+"z0": 1.05,
+"z1": 1.3,
+"pan": 0.05,
+"tag": "NATIONAL GALLERY · OSLO"
+}
+},
+{
+"at": "two men lean",
+"type": "slam",
+"p": {
+"bg": "img/gallery_old.jpg",
+"lines": [
+"2 MEN",
+"1 LADDER"
+],
+"stag": 1
+}
+},
+{
+"at": "Smash a window",
+"type": "three",
+"p": {
+"scene": "museum",
+"mode": "hall",
+"tag": "SMASH. CUT. GRAB.",
+"sfx": "cin_ping_riser"
+}
+},
+{
+"at": "Grab The Scream",
+"type": "photo",
+"p": {
+"img": "img/scream.jpg",
+"fx": 0.5,
+"fy": 0.62,
+"z0": 1.0,
+"z1": 1.35,
+"tag": "THE SCREAM · MUNCH, 1893"
+}
+},
+{
+"at": "About fifty seconds",
+"type": "counter",
+"p": {
+"val": 50,
+"suffix": " SEC",
+"label": "IN AND OUT",
+"bg": "img/street.jpg"
+}
+},
+{
+"at": "And they leave",
+"type": "note",
+"p": {
+"text": [
+"THANKS FOR THE",
+"POOR SECURITY"
+],
+"rt_at": "poor security"
+}
+},
+{
+"at": "Then a ransom",
+"type": "three",
+"p": {
+"scene": "museum",
+"mode": "empty",
+"tag": "A RANSOM DEMAND"
+}
+},
+{
+"at": "Norway refuses",
+"type": "slam",
+"p": {
+"bg": "img/gallery_old.jpg",
+"lines": [
+"NO",
+"DEAL"
+],
+"glitch": 1
+}
+},
+{
+"at": "Instead a British",
+"type": "three",
+"p": {
+"scene": "ledger",
+"mode": "office",
+"tag": "A BRITISH DETECTIVE"
+}
+},
+{
+"at": "poses as a",
+"type": "three",
+"p": {
+"scene": "ledger",
+"mode": "cash",
+"big": "FAKE BUYER",
+"bigsub": "FROM THE GETTY MUSEUM"
+}
+},
+{
+"at": "The thieves take",
+"type": "slam",
+"p": {
+"lines": [
+"THEY TOOK",
+"THE BAIT"
+],
+"glitch": 1
+}
+},
+{
+"at": "May seventh",
+"type": "slam",
+"p": {
+"bg": "img/asgard.jpg",
+"lines": [
+"MAY 7",
+"1994"
+],
+"sub": "A HOTEL SOUTH OF OSLO",
+"credit": "Photo: nidelv / CC BY 3.0"
+}
+},
+{
+"at": "The painting is",
+"type": "slam",
+"p": {
+"bg": "img/scream.jpg",
+"lines": [
+"BACK",
+"UNDAMAGED"
+],
+"stamp": "RECOVERED"
+}
+},
+{
+"at": "So who got",
+"type": "three",
+"p": {
+"scene": "museum",
+"mode": "empty",
+"lines": [
+"WHO GOT THE",
+"LAST LAUGH?"
+]
+}
+}
+]
+}
