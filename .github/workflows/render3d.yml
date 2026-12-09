@@ -1,0 +1,30 @@
+name: render-3d
+on:
+  push:
+    paths: ['jobs3d/*/go']
+  workflow_dispatch:
+    inputs:
+      job: {description: 'jobs3d/<id>', required: true}
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q numpy soundfile playwright pillow && python -m playwright install --with-deps chromium && sudo apt-get install -y -q ffmpeg
+      - name: build
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          if [ -n "${{ github.event.inputs.job }}" ]; then DIRS="${{ github.event.inputs.job }}"; else DIRS=$(git diff --name-only HEAD~1 HEAD -- 'jobs3d/*/go' | xargs -r -n1 dirname); fi
+          for d in $DIRS; do
+            [ -f "$d/meta.json" ] || continue
+            id=$(python -c "import json;print(json.load(open('$d/meta.json'))['id'])")
+            python kit3d/build3d.py "$d"
+            gh release delete "$id" -y --cleanup-tag || true
+            gh release create "$id" out/$id.mp4 out/$id.sheet.jpg --title "$id" --notes "3d render"
+          done
