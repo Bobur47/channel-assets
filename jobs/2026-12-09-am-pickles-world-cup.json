@@ -1,0 +1,229 @@
+{
+ "id": "2026-12-09-am-pickles-world-cup",
+ "header": "WORLD CUP 1966",
+ "voice": "en-US-AndrewNeural",
+ "rate": "+8%",
+ "script": "A dog named Pickles found the World Cup in a hedge. March nineteen sixty six. England is about to host the tournament. The golden trophy goes on show at a stamp exhibition in London. Then, on a Sunday, it vanishes. A ransom note demands fifteen thousand pounds. Police set a trap and arrest a middleman. He says he never stole it. The trophy is still missing. One week later, a man walks his collie on Beulah Hill. Pickles stops at a hedge. A parcel, wrapped in old newspaper. Inside: the World Cup. That summer, England won it. So who really saved the World Cup?",
+ "images": {
+  "trophy.jpg": "repo:assets/pickles/trophy.jpg",
+  "hall_cc0.jpg": "repo:assets/pickles/hall_cc0.jpg",
+  "hall.jpg": "repo:assets/pickles/hall.jpg",
+  "semis.jpg": "repo:assets/pickles/semis.jpg",
+  "final66.jpg": "repo:assets/pickles/final66.jpg",
+  "stamp.jpg": "repo:assets/pickles/stamp.jpg"
+ },
+ "shots": [
+  {
+   "t": 0,
+   "type": "three",
+   "p": {
+    "scene": "pickles",
+    "mode": "hero",
+    "lines": [
+     "A DOG FOUND",
+     "THE WORLD CUP"
+    ],
+    "sub": "LONDON, 1966"
+   }
+  },
+  {
+   "at": "March nineteen sixty",
+   "type": "photo",
+   "p": {
+    "img": "img/stamp.jpg",
+    "fx": 0.3,
+    "fy": 0.5,
+    "z0": 1.05,
+    "z1": 1.3,
+    "tag": "1966 WORLD CUP STAMP"
+   }
+  },
+  {
+   "at": "England is about",
+   "type": "slam",
+   "p": {
+    "bg": "img/hall_cc0.jpg",
+    "lines": [
+     "ENGLAND",
+     "HOSTS"
+    ],
+    "sub": "THE 1966 WORLD CUP",
+    "stag": 1
+   }
+  },
+  {
+   "at": "The golden trophy",
+   "type": "photo",
+   "p": {
+    "img": "img/trophy.jpg",
+    "fx": 0.5,
+    "fy": 0.35,
+    "z0": 1.0,
+    "z1": 1.25,
+    "tag": "JULES RIMET TROPHY (REPLICA)"
+   }
+  },
+  {
+   "at": "at a stamp exhibition",
+   "type": "photo",
+   "p": {
+    "img": "img/hall.jpg",
+    "fx": 0.5,
+    "fy": 0.4,
+    "z0": 1.05,
+    "z1": 1.3,
+    "tag": "CENTRAL HALL · WESTMINSTER",
+    "credit": "Photo: Philip Pankhurst / CC BY-SA 2.0"
+   }
+  },
+  {
+   "at": "Then on a Sunday",
+   "type": "three",
+   "p": {
+    "scene": "pickles",
+    "mode": "hall",
+    "tag": "SUNDAY, MARCH 20"
+   }
+  },
+  {
+   "at": "it vanishes",
+   "type": "three",
+   "p": {
+    "scene": "pickles",
+    "mode": "empty",
+    "lines": [
+     "GONE"
+    ],
+    "sub": "STOLEN FROM THE SHOW"
+   }
+  },
+  {
+   "at": "A ransom note",
+   "type": "counter",
+   "p": {
+    "val": 15000,
+    "label": "RANSOM DEMAND",
+    "prefix": "£",
+    "suffix": "",
+    "bg": "img/hall_cc0.jpg"
+   }
+  },
+  {
+   "at": "Police set a trap",
+   "type": "three",
+   "p": {
+    "scene": "lemon",
+    "mode": "arrest",
+    "tag": "A MIDDLEMAN ARRESTED"
+   }
+  },
+  {
+   "at": "He says he never",
+   "type": "slam",
+   "p": {
+    "bg": "img/hall.jpg",
+    "lines": [
+     "HE DENIED",
+     "STEALING IT"
+    ],
+    "glitch": 1,
+    "credit": "Photo: Philip Pankhurst / CC BY-SA 2.0"
+   }
+  },
+  {
+   "at": "The trophy is still",
+   "type": "three",
+   "p": {
+    "scene": "pickles",
+    "mode": "empty",
+    "tag": "STILL MISSING"
+   }
+  },
+  {
+   "at": "One week later",
+   "type": "three",
+   "p": {
+    "scene": "pickles",
+    "mode": "walk",
+    "tag": "ONE WEEK LATER"
+   }
+  },
+  {
+   "at": "on Beulah Hill",
+   "type": "photo",
+   "p": {
+    "img": "img/semis.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.05,
+    "z1": 1.3,
+    "tag": "BEULAH HILL · LONDON",
+    "credit": "Photo: Dr Neil Clifton / CC BY-SA 2.0"
+   }
+  },
+  {
+   "at": "Pickles stops",
+   "type": "three",
+   "p": {
+    "scene": "pickles",
+    "mode": "sniff",
+    "tag": "PICKLES",
+    "sfx": "cin_ping_riser"
+   }
+  },
+  {
+   "at": "A parcel wrapped",
+   "type": "three",
+   "p": {
+    "scene": "pickles",
+    "mode": "unwrap",
+    "tag": "OLD NEWSPAPER"
+   }
+  },
+  {
+   "at": "Inside the World",
+   "type": "three",
+   "p": {
+    "scene": "pickles",
+    "mode": "trophy",
+    "big": "FOUND",
+    "bigsub": "MARCH 27, 1966"
+   }
+  },
+  {
+   "at": "That summer",
+   "type": "photo",
+   "p": {
+    "img": "img/final66.jpg",
+    "fx": 0.6,
+    "fy": 0.5,
+    "z0": 1.05,
+    "z1": 1.3,
+    "tag": "WEMBLEY · JULY 30, 1966"
+   }
+  },
+  {
+   "at": "England won it",
+   "type": "slam",
+   "p": {
+    "bg": "img/final66.jpg",
+    "lines": [
+     "4-2"
+    ],
+    "sub": "ENGLAND WIN THE WORLD CUP"
+   }
+  },
+  {
+   "at": "So who really",
+   "type": "three",
+   "p": {
+    "scene": "pickles",
+    "mode": "hero",
+    "lines": [
+     "WHO SAVED",
+     "THE CUP?"
+    ]
+   }
+  }
+ ]
+}
