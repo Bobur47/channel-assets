@@ -77,11 +77,15 @@
 },
 {
 "at": "Smash a window",
-"type": "three",
+"type": "slam",
 "p": {
-"scene": "museum",
-"mode": "hall",
-"tag": "SMASH. CUT. GRAB.",
+"bg": "img/street.jpg",
+"lines": [
+"SMASH.",
+"CUT.",
+"GRAB."
+],
+"stag": 1,
 "sfx": "cin_ping_riser"
 }
 },
@@ -154,8 +158,8 @@
 "p": {
 "scene": "ledger",
 "mode": "cash",
-"big": "FAKE BUYER",
-"bigsub": "FROM THE GETTY MUSEUM"
+"big": "FAKE",
+"bigsub": "BUYER FROM THE GETTY MUSEUM"
 }
 },
 {
