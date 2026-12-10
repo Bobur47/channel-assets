@@ -1,0 +1,241 @@
+{
+"id": "2026-12-10-am-cryptoqueen",
+"header": "THE CRYPTOQUEEN",
+"voice": "en-US-AndrewNeural",
+"rate": "+8%",
+"script": "One flight. Then the Cryptoqueen was gone. June twenty sixteen. Ruja Ignatova walks onstage at Wembley Arena in a red ball gown. Fireworks. Thousands watching. Her OneCoin, she says, is the Bitcoin killer. In two years, nobody will speak about Bitcoin. But prosecutors say there was no real blockchain. The company simply set its own price. Victims lost more than four billion dollars. October twenty seventeen. The U.S. issues a warrant. Thirteen days later, she flies from Sofia to Athens. No confirmed sighting since. Her partner got twenty years. She made the FBI's Ten Most Wanted. The reward started at one hundred thousand. Now it's up to five million. So how does a queen disappear?",
+"images": {
+"fbi.jpg": "repo:assets/cryptoqueen/fbi.jpg",
+"poster.jpg": "repo:assets/cryptoqueen/poster.jpg",
+"hoover.jpg": "repo:assets/cryptoqueen/hoover.jpg",
+"athens.jpg": "repo:assets/cryptoqueen/athens.jpg",
+"sofia.jpg": "repo:assets/cryptoqueen/sofia.jpg",
+"wembley.jpg": "repo:assets/cryptoqueen/wembley.jpg",
+"door.jpg": "repo:assets/cryptoqueen/door.jpg",
+"servers.jpg": "repo:assets/bitfinex/servers.jpg"
+},
+"shots": [
+{
+"t": 0,
+"type": "three",
+"p": {
+"scene": "queen",
+"mode": "gate",
+"lines": [
+"ONE FLIGHT",
+"THEN GONE"
+]
+}
+},
+{
+"at": "June twenty sixteen",
+"type": "photo",
+"p": {
+"img": "img/wembley.jpg",
+"fx": 0.42,
+"fy": 0.5,
+"z0": 1.05,
+"z1": 1.3,
+"pan": 0.05,
+"tag": "WEMBLEY ARENA · LONDON",
+"credit": "Photo: Robert Lamb / CC BY-SA 2.0"
+}
+},
+{
+"at": "walks onstage at",
+"type": "three",
+"p": {
+"scene": "queen",
+"mode": "stage",
+"tag": "JUNE 11, 2016"
+}
+},
+{
+"at": "Fireworks",
+"type": "three",
+"p": {
+"scene": "queen",
+"mode": "stage",
+"big": "1000s",
+"bigsub": "IN THE CROWD"
+}
+},
+{
+"at": "Her OneCoin",
+"type": "photo",
+"p": {
+"img": "img/door.jpg",
+"fx": 0.5,
+"fy": 0.85,
+"z0": 1.2,
+"z1": 1.5,
+"tag": "ONECOIN OFFICE · SOFIA",
+"credit": "Photo: R. M. Junnilainen / CC BY-SA 3.0"
+}
+},
+{
+"at": "is the Bitcoin",
+"type": "slam",
+"p": {
+"lines": [
+"BITCOIN",
+"KILLER"
+],
+"sub": "HER WORDS ON STAGE",
+"glitch": 1
+}
+},
+{
+"at": "In two years",
+"type": "three",
+"p": {
+"scene": "queen",
+"mode": "stage",
+"tag": "HER PREDICTION"
+}
+},
+{
+"at": "But prosecutors say",
+"type": "photo",
+"p": {
+"img": "img/servers.jpg",
+"fx": 0.55,
+"fy": 0.5,
+"z0": 1.05,
+"z1": 1.4,
+"big": "NO",
+"bigsub": "REAL BLOCKCHAIN",
+"sfx": "cin_ping_riser"
+}
+},
+{
+"at": "The company simply",
+"type": "three",
+"p": {
+"scene": "popcorn",
+"mode": "click",
+"tag": "PRICE SET BY THE COMPANY"
+}
+},
+{
+"at": "Victims lost more",
+"type": "counter",
+"p": {
+"val": 4000000000,
+"prefix": "$",
+"suffix": "+",
+"label": "LOST BY VICTIMS",
+"bg": "img/sofia.jpg",
+"credit": "Photo: Sami C / CC BY 2.0"
+}
+},
+{
+"at": "October twenty seventeen",
+"type": "photo",
+"p": {
+"img": "img/hoover.jpg",
+"fx": 0.4,
+"fy": 0.5,
+"z0": 1.05,
+"z1": 1.3,
+"tag": "OCTOBER 12, 2017"
+}
+},
+{
+"at": "issues a warrant",
+"type": "slam",
+"p": {
+"bg": "img/hoover.jpg",
+"lines": [
+"U.S.",
+"WARRANT"
+],
+"stag": 1
+}
+},
+{
+"at": "Thirteen days later",
+"type": "three",
+"p": {
+"scene": "queen",
+"mode": "fly",
+"big": "13",
+"bigsub": "DAYS LATER"
+}
+},
+{
+"at": "to Athens",
+"type": "photo",
+"p": {
+"img": "img/athens.jpg",
+"fx": 0.45,
+"fy": 0.5,
+"z0": 1.05,
+"z1": 1.35,
+"tag": "ATHENS AIRPORT"
+}
+},
+{
+"at": "No confirmed sighting",
+"type": "three",
+"p": {
+"scene": "queen",
+"mode": "empty",
+"lines": [
+"NEVER",
+"FOUND"
+]
+}
+},
+{
+"at": "Her partner got",
+"type": "three",
+"p": {
+"scene": "ledger",
+"mode": "gavel",
+"stampT": "20 YEARS",
+"st_at": "twenty years"
+}
+},
+{
+"at": "She made the",
+"type": "card",
+"p": {
+"img": "img/poster.jpg",
+"z1": 1.15
+}
+},
+{
+"at": "The reward started",
+"type": "counter",
+"p": {
+"val": 100000,
+"prefix": "$",
+"label": "REWARD IN 2022",
+"bg": "img/hoover.jpg"
+}
+},
+{
+"at": "up to five",
+"type": "counter",
+"p": {
+"val": 5000000,
+"prefix": "$",
+"label": "REWARD NOW (UP TO)",
+"bg": "img/athens.jpg"
+}
+},
+{
+"at": "So how does",
+"type": "three",
+"p": {
+"scene": "queen",
+"mode": "gate",
+"lines": [
+"HOW DOES A",
+"QUEEN VANISH?"
+]
+}
+}
+]
+}
