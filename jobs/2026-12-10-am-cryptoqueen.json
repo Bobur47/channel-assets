@@ -3,7 +3,7 @@
 "header": "THE CRYPTOQUEEN",
 "voice": "en-US-AndrewNeural",
 "rate": "+8%",
-"script": "One flight. Then the Cryptoqueen was gone. June twenty sixteen. Ruja Ignatova walks onstage at Wembley Arena in a red ball gown. Fireworks. Thousands watching. Her OneCoin, she says, is the Bitcoin killer. In two years, nobody will speak about Bitcoin. But prosecutors say there was no real blockchain. The company simply set its own price. Victims lost more than four billion dollars. October twenty seventeen. The U.S. issues a warrant. Thirteen days later, she flies from Sofia to Athens. No confirmed sighting since. Her partner got twenty years. She made the FBI's Ten Most Wanted. The reward started at one hundred thousand. Now it's up to five million. So how does a queen disappear?",
+"script": "One flight. Then the Cryptoqueen was gone. June twenty sixteen. Ruja Ignatova walks onstage at Wembley Arena in a red ball gown. Fireworks. She calls OneCoin the Bitcoin killer. But prosecutors say there was no real blockchain. The company set its own price. Victims lost over four billion dollars. October twenty seventeen. The U.S. issues a warrant. Thirteen days later, she flies from Sofia to Athens. No confirmed sighting since. Her partner got twenty years. She made the FBI's Ten Most Wanted. The reward started at one hundred thousand. Now it's up to five million dollars. So how does a queen disappear?",
 "images": {
 "fbi.jpg": "repo:assets/cryptoqueen/fbi.jpg",
 "poster.jpg": "repo:assets/cryptoqueen/poster.jpg",
@@ -61,7 +61,7 @@
 }
 },
 {
-"at": "Her OneCoin",
+"at": "She calls OneCoin",
 "type": "photo",
 "p": {
 "img": "img/door.jpg",
@@ -74,7 +74,7 @@
 }
 },
 {
-"at": "is the Bitcoin",
+"at": "the Bitcoin killer",
 "type": "slam",
 "p": {
 "lines": [
@@ -83,15 +83,6 @@
 ],
 "sub": "HER WORDS ON STAGE",
 "glitch": 1
-}
-},
-{
-"at": "In two years",
-"type": "three",
-"p": {
-"scene": "queen",
-"mode": "stage",
-"tag": "HER PREDICTION"
 }
 },
 {
@@ -109,16 +100,20 @@
 }
 },
 {
-"at": "The company simply",
-"type": "three",
+"at": "The company set",
+"type": "slam",
 "p": {
-"scene": "popcorn",
-"mode": "click",
-"tag": "PRICE SET BY THE COMPANY"
+"bg": "img/door.jpg",
+"lines": [
+"THEY SET",
+"THE PRICE"
+],
+"stag": 1,
+"credit": "Photo: R. M. Junnilainen / CC BY-SA 3.0"
 }
 },
 {
-"at": "Victims lost more",
+"at": "Victims lost over",
 "type": "counter",
 "p": {
 "val": 4000000000,
@@ -138,7 +133,9 @@
 "fy": 0.5,
 "z0": 1.05,
 "z1": 1.3,
-"tag": "OCTOBER 12, 2017"
+"tag": "FBI HEADQUARTERS",
+"big": "2017",
+"bigsub": "OCTOBER 12"
 }
 },
 {
@@ -164,7 +161,7 @@
 }
 },
 {
-"at": "to Athens",
+"at": "Sofia to Athens",
 "type": "photo",
 "p": {
 "img": "img/athens.jpg",
@@ -216,7 +213,7 @@
 }
 },
 {
-"at": "up to five",
+"at": "Now",
 "type": "counter",
 "p": {
 "val": 5000000,
