@@ -73,7 +73,7 @@
 }
 },
 {
-"at": "two point seven",
+"at": "million in cash",
 "type": "counter",
 "p": {
 "val": 2700000,
@@ -152,12 +152,9 @@
 "at": "feeling cheated",
 "type": "three",
 "p": {
-"scene": "cell",
-"mode": "stuck",
-"lines": [
-"CHEATED"
-],
-"sub": "BY HIS OWN CREW"
+"scene": "brinks",
+"mode": "masks",
+"tag": "CHEATED BY HIS OWN CREW"
 }
 },
 {
