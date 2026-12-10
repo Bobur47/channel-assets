@@ -1,0 +1,246 @@
+{
+"id": "2026-12-10-pm-brinks-1950",
+"header": "THE BRINK'S JOB",
+"voice": "en-US-AndrewNeural",
+"rate": "+8%",
+"script": "Five more days, and they might have walked free. Boston, nineteen fifty. Seven men in Halloween masks walk into the Brink's building. Months earlier, they'd secretly copied the keys. They left with two point seven million in cash and checks. The clues? Rope, tape, and one cap. The plan? Don't touch the money for six years, and the legal clock runs out. But one robber sat in jail, feeling cheated by his own crew. With eleven days left, he talked. Six days later, the FBI moved in. Eight men got life. Over a million in cash was never found. So how close were they?",
+"images": {
+"parkst.jpg": "repo:assets/brinks1950/parkst.jpg",
+"aerial.jpg": "repo:assets/brinks1950/aerial.jpg",
+"cap.jpg": "repo:assets/brinks1950/cap.jpg",
+"cells.jpg": "repo:assets/brinks1950/cells.jpg",
+"federal.jpg": "repo:assets/brinks1950/federal.jpg"
+},
+"shots": [
+{
+"t": 0,
+"type": "three",
+"p": {
+"scene": "brinks",
+"mode": "calendar",
+"lines": [
+"5 DAYS",
+"FROM FREEDOM"
+]
+}
+},
+{
+"at": "Boston nineteen fifty",
+"type": "photo",
+"p": {
+"img": "img/parkst.jpg",
+"fx": 0.62,
+"fy": 0.5,
+"z0": 1.1,
+"z1": 1.35,
+"tag": "BOSTON, MASS.",
+"big": "1950",
+"bigsub": "JANUARY 17"
+}
+},
+{
+"at": "Seven men in",
+"type": "three",
+"p": {
+"scene": "brinks",
+"mode": "masks",
+"tag": "7 MEN, HALLOWEEN MASKS"
+}
+},
+{
+"at": "walk into the",
+"type": "three",
+"p": {
+"scene": "brinks",
+"mode": "walk"
+}
+},
+{
+"at": "Months earlier",
+"type": "three",
+"p": {
+"scene": "brinks",
+"mode": "lock",
+"tag": "LOCKS OUT, KEYS COPIED"
+}
+},
+{
+"at": "They left with",
+"type": "three",
+"p": {
+"scene": "brinks",
+"mode": "loot"
+}
+},
+{
+"at": "two point seven",
+"type": "counter",
+"p": {
+"val": 2700000,
+"prefix": "$",
+"suffix": "+",
+"label": "CASH + CHECKS",
+"bg": "img/aerial.jpg"
+}
+},
+{
+"at": "The clues",
+"type": "slam",
+"p": {
+"lines": [
+"THE",
+"CLUES?"
+],
+"glitch": 1
+}
+},
+{
+"at": "Rope tape",
+"type": "card",
+"p": {
+"img": "img/cap.jpg",
+"tag": "THE REAL CAP \u00b7 FBI",
+"z1": 1.2,
+"sfx": "cin_ping_riser"
+}
+},
+{
+"at": "The plan",
+"type": "slam",
+"p": {
+"bg": "img/aerial.jpg",
+"lines": [
+"DON'T",
+"TOUCH IT"
+],
+"stag": 1
+}
+},
+{
+"at": "for six years",
+"type": "three",
+"p": {
+"scene": "ledger",
+"mode": "cash",
+"big": "6",
+"bigsub": "YEARS"
+}
+},
+{
+"at": "and the legal",
+"type": "slam",
+"p": {
+"lines": [
+"CLOCK",
+"RUNS OUT"
+],
+"stag": 1
+}
+},
+{
+"at": "But one robber",
+"type": "photo",
+"p": {
+"img": "img/cells.jpg",
+"fx": 0.5,
+"fy": 0.4,
+"z0": 1.25,
+"z1": 1.5
+}
+},
+{
+"at": "feeling cheated",
+"type": "three",
+"p": {
+"scene": "cell",
+"mode": "stuck",
+"lines": [
+"CHEATED"
+],
+"sub": "BY HIS OWN CREW"
+}
+},
+{
+"at": "With eleven days",
+"type": "three",
+"p": {
+"scene": "brinks",
+"mode": "calendar",
+"big": "11",
+"bigsub": "DAYS LEFT",
+"from": 6
+}
+},
+{
+"at": "he talked",
+"type": "slam",
+"p": {
+"bg": "img/cells.jpg",
+"lines": [
+"HE",
+"TALKED"
+],
+"glitch": 1
+}
+},
+{
+"at": "Six days later",
+"type": "photo",
+"p": {
+"img": "img/federal.jpg",
+"fx": 0.5,
+"fy": 0.5,
+"z0": 1.25,
+"z1": 1.5,
+"tag": "FEDERAL BUILDING \u00b7 BOSTON"
+}
+},
+{
+"at": "the FBI moved",
+"type": "slam",
+"p": {
+"bg": "img/federal.jpg",
+"lines": [
+"FBI",
+"MOVES IN"
+],
+"stag": 1
+}
+},
+{
+"at": "Eight men got",
+"type": "three",
+"p": {
+"scene": "ledger",
+"mode": "gavel",
+"stampT": "LIFE",
+"st_at": "life"
+}
+},
+{
+"at": "Over a million",
+"type": "three",
+"p": {
+"scene": "ledger",
+"mode": "cash",
+"lines": [
+"$1,000,000+"
+],
+"sub": "NEVER FOUND"
+}
+},
+{
+"at": "So how close",
+"type": "three",
+"p": {
+"scene": "brinks",
+"mode": "calendar",
+"still": 1,
+"lines": [
+"HOW CLOSE",
+"WERE THEY?"
+]
+}
+}
+]
+}
