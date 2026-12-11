@@ -1,0 +1,201 @@
+{
+ "id": "2026-12-11-pm-max-headroom",
+ "header": "THE TV HIJACK",
+ "voice": "en-US-AndrewNeural",
+ "rate": "+8%",
+ "script": "Ninety seconds. A masked man hijacked Chicago TV, and nobody ever caught him. November twenty second, nineteen eighty seven. Channel nine, the sports news. Suddenly, the screen goes black. A man in a Max Headroom mask appears, swaying before a spinning metal sheet. No sound. Just a buzz. Engineers switch the link to their transmitter on the John Hancock Center. About twenty five seconds, and he is gone. Two hours later, he strikes again. Channel eleven, during Doctor Who. Nobody is at that tower. This time he talks, for ninety seconds. The FCC hunted the pirates. Thirty nine years later, not one name. So who was behind the mask for those ninety seconds?",
+ "images": {
+  "hancock.jpg": "repo:assets/maxheadroom/hancock.jpg",
+  "fcc.jpg": "repo:assets/maxheadroom/fcc.jpg",
+  "night.jpg": "repo:assets/maxheadroom/night.jpg",
+  "crt.jpg": "repo:assets/maxheadroom/crt.jpg"
+ },
+ "shots": [
+  {
+   "t": 0,
+   "type": "three",
+   "p": {
+    "scene": "pirate",
+    "mode": "screen",
+    "state": "mask",
+    "ch": "CH 9",
+    "lines": [
+     "90 SEC",
+     "HIJACK"
+    ],
+    "sub": "NEVER CAUGHT"
+   }
+  },
+  {
+   "at": "November twenty second",
+   "type": "slam",
+   "p": {
+    "bg": "img/hancock.jpg",
+    "lines": [
+     "NOV 22",
+     "1987"
+    ],
+    "sub": "CHICAGO",
+    "stag": 1
+   }
+  },
+  {
+   "at": "Channel nine the",
+   "type": "three",
+   "p": {
+    "scene": "pirate",
+    "mode": "room",
+    "state": "news",
+    "ch": "CH 9",
+    "tag": "THE SPORTS NEWS"
+   }
+  },
+  {
+   "at": "Suddenly the screen",
+   "type": "three",
+   "p": {
+    "scene": "pirate",
+    "mode": "screen",
+    "state": "static",
+    "ch": "CH 9"
+   }
+  },
+  {
+   "at": "A man in",
+   "type": "three",
+   "p": {
+    "scene": "pirate",
+    "mode": "screen",
+    "state": "mask",
+    "ch": "CH 9",
+    "tag": "A MAN IN A MASK"
+   }
+  },
+  {
+   "at": "swaying before",
+   "type": "three",
+   "p": {
+    "scene": "pirate",
+    "mode": "room",
+    "state": "mask",
+    "ch": "CH 9",
+    "tag": "A SPINNING METAL SHEET"
+   }
+  },
+  {
+   "at": "No sound",
+   "type": "slam",
+   "p": {
+    "bg": "img/crt.jpg",
+    "lines": [
+     "NO SOUND"
+    ],
+    "sub": "JUST A BUZZ",
+    "glitch": 1
+   }
+  },
+  {
+   "at": "Engineers switch",
+   "type": "photo",
+   "p": {
+    "img": "img/hancock.jpg",
+    "fx": 0.45,
+    "fy": 0.25,
+    "z0": 1.1,
+    "z1": 1.35,
+    "tag": "JOHN HANCOCK CENTER"
+   }
+  },
+  {
+   "at": "About twenty five",
+   "type": "counter",
+   "p": {
+    "val": 25,
+    "suffix": " SEC",
+    "label": "ON AIR",
+    "bg": "img/crt.jpg"
+   }
+  },
+  {
+   "at": "Two hours later",
+   "type": "slam",
+   "p": {
+    "lines": [
+     "2 HOURS",
+     "LATER"
+    ],
+    "sub": "HE STRIKES AGAIN",
+    "glitch": 1,
+    "sfx": "cin_ping_riser"
+   }
+  },
+  {
+   "at": "Channel eleven",
+   "type": "three",
+   "p": {
+    "scene": "pirate",
+    "mode": "room",
+    "state": "mask",
+    "from": "static",
+    "swap": 0.5,
+    "ch": "CH 11",
+    "tag": "CHANNEL 11"
+   }
+  },
+  {
+   "at": "Nobody is at",
+   "type": "three",
+   "p": {
+    "scene": "pirate",
+    "mode": "tower",
+    "tag": "NO ENGINEER ON SITE"
+   }
+  },
+  {
+   "at": "This time he talks",
+   "type": "three",
+   "p": {
+    "scene": "pirate",
+    "mode": "screen",
+    "state": "mask",
+    "ch": "CH 11",
+    "big": "90 SEC",
+    "bigsub": "THIS TIME"
+   }
+  },
+  {
+   "at": "The FCC hunted",
+   "type": "card",
+   "p": {
+    "img": "img/fcc.jpg",
+    "tag": "THE HUNT"
+   }
+  },
+  {
+   "at": "Thirty nine years",
+   "type": "slam",
+   "p": {
+    "bg": "img/night.jpg",
+    "lines": [
+     "39 YEARS"
+    ],
+    "sub": "NOT ONE NAME",
+    "stamp": "UNSOLVED"
+   }
+  },
+  {
+   "at": "So who was",
+   "type": "three",
+   "p": {
+    "scene": "pirate",
+    "mode": "screen",
+    "state": "mask",
+    "ch": "CH 9",
+    "lines": [
+     "WHO WAS",
+     "BEHIND IT?"
+    ]
+   }
+  }
+ ]
+}
