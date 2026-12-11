@@ -1493,6 +1493,77 @@ S.brinks={build(){const sc=new T.Scene();
   if(G=='LK'){const q=eio(cl((lt-0.15)/0.8));o.cy.position.z=q*0.75;o.cy.rotation.z=q*1.5;const r=eio(cl((lt-0.7)/0.7));o.key.position.set(lerp(-2.2,-0.2,r),0.95,0.4);o.key.rotation.set(0.2,Math.sin(t*2)*0.3,0.1);
    o.c.position.copy(lv([1.2,0.5,3.4],[0.8,0.4,2.8],k));o.c.lookAt(0,0.15,0.1)}}};
 
+// ===== graff (Graff Diamonds, London 2009: make-up studio, car hits taxi, phone by the handbrake) =====
+function tintCar(col){const g=whiteCar();g.traverse(o=>{if(o.isMesh&&o.material&&o.material.color&&o.material.color.getHex()==0xf2f2ee){o.material=o.material.clone();o.material.color.setHex(col)}});return g}
+function blackCab(){const g=tintCar(0x111214);const sg=new T.Mesh(new T.BoxGeometry(0.5,0.16,0.3),new T.MeshBasicMaterial({color:0xffb21e}));sg.position.set(0.3,1.62,0);g.add(sg);g.scale.set(1,1.12,1);return g}
+function bulbMirror(){const g=new T.Group();const fr=new T.Mesh(new T.BoxGeometry(1.5,1.9,0.06),M(0x1c1816,{roughness:0.5}));g.add(fr);
+ const gl=new T.Mesh(new T.PlaneGeometry(1.3,1.7),new T.MeshStandardMaterial({color:0x8090a0,metalness:0.9,roughness:0.12}));gl.position.z=0.035;g.add(gl);
+ const bulbs=[];const bm=new T.MeshBasicMaterial({color:0xfff2d0});for(let i=0;i<5;i++)[-1,1].forEach(s=>{const b=new T.Mesh(new T.SphereGeometry(0.05,10,8),bm);b.position.set(s*0.72,-0.8+i*0.4,0.06);g.add(b);bulbs.push(b)});
+ for(let i=0;i<3;i++){const b=new T.Mesh(new T.SphereGeometry(0.05,10,8),bm);b.position.set(-0.36+i*0.36,0.92,0.06);g.add(b)}return g}
+function wigStand(col){const g=new T.Group();const st=new T.Mesh(new T.CylinderGeometry(0.03,0.08,0.4,8),M(0x2a2a2a));st.position.y=0.2;g.add(st);
+ const hd=new T.Mesh(new T.SphereGeometry(0.13,12,10),M(0xe8e0d8,{roughness:0.4}));hd.position.y=0.52;g.add(hd);
+ const hr=new T.Mesh(new T.SphereGeometry(0.145,12,10,0,Math.PI*2,0,Math.PI*0.62),M(col));hr.position.y=0.54;g.add(hr);return g}
+function phoneTex(n){return tex((c,w,h)=>{c.fillStyle='#071018';c.fillRect(0,0,w,h);c.fillStyle='#1d3a58';c.fillRect(0,0,w,34);c.fillStyle='#bfe0ff';c.font='bold 22px monospace';c.textBaseline='middle';c.fillText('CONTACTS',12,18);
+ for(let i=0;i<n;i++){const y=50+i*30;c.fillStyle='#86b8e8';c.fillText('07'+String(100+((i*7919)%900)).padStart(3,'0')+' '+String(100000+((i*104729)%899999)),12,y+12);c.fillStyle='#24405c';c.fillRect(8,y+26,w-16,1)}},256,384)}
+S.graff={build(){const sc=new T.Scene();sc.background=new T.Color(0x0c0b0d);sc.fog=new T.Fog(0x0c0b0d,8,30);
+  // ===== MAKE-UP STUDIO =====
+  const MU=new T.Group();sc.add(MU);
+  const fl=new T.Mesh(new T.PlaneGeometry(12,12),M(0x2a2420,{roughness:0.6}));fl.rotation.x=-Math.PI/2;MU.add(fl);
+  const wl=new T.Mesh(new T.PlaneGeometry(12,6),M(0x3a2e2a,{roughness:0.95}));wl.position.set(0,3,-1.6);MU.add(wl);
+  const desk=new T.Mesh(new T.BoxGeometry(3.4,0.08,0.7),M(0x5a4030,{roughness:0.5}));desk.position.set(0,0.95,-1.15);MU.add(desk);
+  const dl=new T.Mesh(new T.BoxGeometry(3.3,0.9,0.6),M(0x3a2a20));dl.position.set(0,0.48,-1.2);MU.add(dl);
+  const mir=bulbMirror();mir.position.set(0,1.95,-1.5);MU.add(mir);
+  const w1=wigStand(0x1a1210);w1.position.set(-1.2,0.99,-1.15);MU.add(w1);const w2=wigStand(0x6a3a1a);w2.position.set(1.25,0.99,-1.15);MU.add(w2);
+  const pots=[0xc04050,0xe0b090,0x8a5a3a,0x30a0c0];pots.forEach((c,i)=>{const p=new T.Mesh(new T.CylinderGeometry(0.06,0.06,0.07,12),M(c,{roughness:0.4}));p.position.set(-0.6+i*0.18,1.03,-1.0);MU.add(p)});
+  const chair=new T.Group();chair.position.set(0,0,-0.2);MU.add(chair);
+  const seat=new T.Mesh(new T.BoxGeometry(0.62,0.1,0.6),M(0x111111,{roughness:0.4}));seat.position.y=0.55;chair.add(seat);
+  const back=new T.Mesh(new T.BoxGeometry(0.62,0.9,0.1),M(0x111111,{roughness:0.4}));back.position.set(0,1.05,0.3);chair.add(back);
+  const pole=new T.Mesh(new T.CylinderGeometry(0.04,0.04,0.5,8),M(0x888888,{metalness:0.8}));pole.position.y=0.27;chair.add(pole);
+  const sitter=suitMan();sitter.position.set(0,0.3,-0.05);sitter.rotation.y=Math.PI;chair.add(sitter);
+  const su=sitter.userData;su.lL.rotation.x=su.lR.rotation.x=-1.45;su.aL.rotation.x=su.aR.rotation.x=-0.5;
+  const hd=su.head.children[0];hd.material=hd.material.clone();
+  const artist=person({shirt:0x2a2a30,pants:0x1a1a1e,hair:0xe8d0a0,skin:0xe0b090});artist.position.set(0.6,0,-0.95);artist.rotation.y=-0.88;MU.add(artist);
+  const brush=new T.Mesh(new T.CylinderGeometry(0.012,0.02,0.22,6),M(0xd0b080));artist.userData.aR.add(brush);brush.position.set(0,-0.72,0.05);
+  MU.add(new T.HemisphereLight(0xffe0c0,0x201410,0.9));const ml=new T.PointLight(0xfff0d0,16,6,1.3);ml.position.set(0,2.2,-1.0);MU.add(ml);
+  // ===== STREET: blue car + black cab =====
+  const SR=new T.Group();sc.add(SR);
+  const rd=new T.Mesh(new T.PlaneGeometry(40,30),M(0x34363a,{roughness:0.7}));rd.rotation.x=-Math.PI/2;SR.add(rd);
+  for(let i=0;i<8;i++){const ln=new T.Mesh(new T.PlaneGeometry(1.4,0.12),E(0xd8d8d0));ln.rotation.x=-Math.PI/2;ln.position.set(-14+i*4,0.01,1.2);SR.add(ln)}
+  const pv=new T.Mesh(new T.BoxGeometry(40,0.16,3),M(0x8a867e,{roughness:0.8}));pv.position.set(0,0.08,-3.2);SR.add(pv);
+  const bcol=[0x8a6a52,0xa89880,0x6e5a4a,0x9a8a74];for(let i=0;i<5;i++){const b=new T.Mesh(new T.BoxGeometry(7.6,9+rnd(i)*4,3),M(bcol[i%4],{roughness:0.9}));b.position.set(-16+i*8,b.geometry.parameters.height/2,-6.2);SR.add(b);
+   for(let r=0;r<3;r++)for(let q=0;q<3;q++){const w=new T.Mesh(new T.PlaneGeometry(1.2,1.6),M(0x2a3440,{roughness:0.2,metalness:0.6}));w.position.set(-18.4+i*8+q*2.4,3+r*2.8,-4.68);SR.add(w)}}
+  const car=tintCar(0x1c3e8a);SR.add(car);const cab=blackCab();cab.rotation.y=Math.PI/2;cab.position.set(1.4,0,-0.4);SR.add(cab);
+  const bits=[];for(let i=0;i<10;i++){const b=new T.Mesh(new T.BoxGeometry(0.06,0.02,0.04),M(0xb8c8d8,{metalness:0.6,roughness:0.2}));b.visible=false;SR.add(b);bits.push(b)}
+  SR.add(new T.HemisphereLight(0xc8d8f0,0x403a30,1.6));const sun=new T.DirectionalLight(0xfff0d8,2.4);sun.position.set(-8,14,10);SR.add(sun);
+  // ===== CAR INTERIOR: phone by the handbrake =====
+  const IN=new T.Group();sc.add(IN);
+  const iv=new T.Mesh(new T.BoxGeometry(3,2,3),M(0x050506,{roughness:1,side:T.BackSide}));iv.position.set(0,0.6,0);IN.add(iv);
+  const seatD=new T.Mesh(new T.BoxGeometry(0.55,0.16,0.55),M(0x1a1a1e,{roughness:0.8}));seatD.position.set(-0.36,0.18,0);IN.add(seatD);
+  const seatB=new T.Mesh(new T.BoxGeometry(0.55,0.75,0.14),M(0x1a1a1e,{roughness:0.8}));seatB.position.set(-0.36,0.6,0.3);seatB.rotation.x=-0.18;IN.add(seatB);
+  const seatP=seatD.clone();seatP.position.x=0.36;IN.add(seatP);const seatPB=seatB.clone();seatPB.position.x=0.36;IN.add(seatPB);
+  const tun=new T.Mesh(new T.BoxGeometry(0.17,0.2,0.9),M(0x1a1a1c,{roughness:0.5}));tun.position.set(0,0.1,-0.05);IN.add(tun);
+  const hbG=new T.Group();hbG.position.set(0,0.2,0.15);IN.add(hbG);const hb=new T.Mesh(new T.BoxGeometry(0.06,0.05,0.34),M(0x2c2c30,{roughness:0.35,metalness:0.4}));hb.position.set(0,0.03,-0.16);hb.rotation.x=0.38;hbG.add(hb);
+  const grip=new T.Mesh(new T.BoxGeometry(0.07,0.07,0.12),M(0x0e0e10,{roughness:0.6}));grip.position.set(0,0.1,-0.33);grip.rotation.x=0.38;hbG.add(grip);
+  const ph=new T.Group();ph.position.set(-0.1,0.25,0.02);ph.rotation.set(1.05,Math.PI,0.3);ph.scale.setScalar(1.7);IN.add(ph);
+  const pb=new T.Mesh(new T.BoxGeometry(0.07,0.13,0.018),M(0x1a1c20,{roughness:0.3,metalness:0.5}));ph.add(pb);
+  const pt=phoneTex(10);const scr=new T.Mesh(new T.PlaneGeometry(0.058,0.088),new T.MeshBasicMaterial({map:pt,transparent:true,opacity:0}));scr.position.set(0,0.015,0.0095);ph.add(scr);
+  const keys=new T.Mesh(new T.PlaneGeometry(0.05,0.03),M(0x30343a));keys.position.set(0,-0.045,0.0095);ph.add(keys);
+  const glow=new T.PointLight(0x7ab8ff,0,0.8,1.5);glow.position.set(-0.1,0.3,0.0);IN.add(glow);
+  IN.add(new T.HemisphereLight(0x9aa8c0,0x202024,2.2));const tl=new T.SpotLight(0xfff4e0,3,4,0.3,0.6,1.2);tl.position.set(0.3,1.4,0.9);tl.target.position.set(-0.05,0.2,0.05);IN.add(tl,tl.target);
+  const fl3=new T.SpotLight(0xe8f0ff,0,4,0.18,0.4,1.2);fl3.position.set(-0.9,1.0,-0.6);fl3.target.position.set(-0.1,0.23,0.08);IN.add(fl3,fl3.target);
+  return {sc,c:cam(46),MU,SR,IN,sitter,hd,artist,mir,car,cab,bits,ph,scr,glow,fl3}},
+ upd(o,lt,d,t,p){const k=eio(lt/d);const m=p.mode||'mirror';
+  const G={mirror:'MU',face:'MU',crash:'SR',street:'SR',phone:'IN',found:'IN'}[m];['MU','SR','IN'].forEach(n=>o[n].visible=n==G);o.c.fov=46;
+  if(G=='MU'){const a=o.artist.userData;a.aR.rotation.x=-1.7+Math.sin(t*6)*0.18;a.aR.rotation.z=Math.sin(t*4)*0.12;a.aL.rotation.x=-0.6;
+   const tone=p.still?1:cl(lt/d);o.hd.material.color.setHex(0xd9a27e).lerp(new T.Color(0x8a5a3e),tone*0.7);
+   if(m=='face'){o.c.position.copy(lv([1.5,1.7,-0.55],[1.1,1.62,-0.6],k));o.c.lookAt(-0.1,1.45,-0.55)}else{o.c.position.copy(lv([3.6,2.1,0.2],[3.0,1.95,-0.2],k));o.c.lookAt(-0.2,1.85,-0.9)}return}
+  if(G=='SR'){const hitT=0.55;const u=m=='crash'?cl(lt/hitT):1;const x=lerp(-7,-1.55,eio(u));o.car.position.set(x,0,-0.4);o.car.rotation.y=0;
+   const jolt=m=='crash'&&lt>hitT?Math.exp(-(lt-hitT)*7)*Math.sin((lt-hitT)*40)*0.08:0;o.cab.position.x=1.4+jolt+(m=='crash'&&lt>hitT?0.18*cl((lt-hitT)/0.3):0.18);o.car.rotation.z=jolt*0.4;
+   o.bits.forEach((b,i)=>{const s=m=='crash'?lt-hitT:9;b.visible=s>0&&s<1.6;if(b.visible){b.position.set(0.85+(rnd(i)-0.3)*s*1.6,Math.max(0.02,0.8+s*(1.2*rnd(i+3))-4.9*s*s),-0.4+(rnd(i+5)-0.5)*s*2);b.rotation.set(s*9*rnd(i),s*7,s*5)}});
+   o.c.position.copy(lv([-3.5,2.6,7.5],[-2.2,2.0,6.0],k));o.c.lookAt(0.2,2.3,-0.4);return}
+  if(G=='IN'){const on=m=='found'?1:cl((lt-0.35)/0.5);o.scr.material.opacity=on;o.glow.intensity=on*1.8;const bz=m=='phone'?Math.sin(t*60)*0.004*(Math.sin(t*3)>0?1:0):0;o.ph.position.x=-0.1+bz;
+   o.fl3.intensity=m=='found'?9:0;
+   if(m=='found'){o.c.position.copy(lv([-0.3,0.62,-0.42],[-0.22,0.5,-0.3],k));o.c.lookAt(-0.09,0.24,0.08)}else{o.c.position.copy(lv([0.42,0.8,-0.62],[0.25,0.6,-0.4],k));o.c.lookAt(-0.08,0.3,0.08)}}}};
 const OBJ={};
 window.T3render=(p,lt,d,t)=>{if(!R)init();const s=p.scene;if(!OBJ[s])OBJ[s]=S[s].build();const o=OBJ[s];S[s].upd(o,lt,d,t,p);R.render(o.sc,o.c);return {cv:R.domElement,labels:o.labels}};
 })();
