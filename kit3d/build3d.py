@@ -18,7 +18,7 @@ head = re.sub(r"END=[0-9.]+", f"END={END}", open(W + '/part_head.js').read(), co
 ov = open(W + '/part_overlay.js').read(); helpers = ov[:ov.index('function overlay(t)')]
 open(W + '/v.html', 'w').write(head + open(W + '/world.js').read() + helpers + open(W + '/overlay.js').read() + open(W + '/part_tail.js').read())
 a = open(W + '/audio.py').read()
-a = re.sub(r"^END = [0-9.]+", f"END = {END}", a, flags=re.M)
+a = re.sub(r"(^|; )END = [0-9.]+", lambda m_: f"{m_.group(1)}END = {END}", a, count=1, flags=re.M)
 a = re.sub(r"hack0, hack1 = [0-9.]+, [0-9.]+", f"hack0, hack1 = {meta.get('hack0', 999)}, {meta.get('hack1', 999)}", a)
 i = a.index("cuts = ["); j = a.index("sf.write('bed.wav'")
 a = a[:i] + open(W + '/audio_block.py').read() + "\n" + a[j:]
