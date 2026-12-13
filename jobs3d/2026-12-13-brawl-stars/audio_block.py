@@ -1,0 +1,10 @@
+cuts = [2.87, 7.23, 12.42, 15.12, 16.55, 20.61, 25.95]
+for c in cuts: put(fx, whoosh(), c - .2, .5)
+for tp in [0.1]+[c+.05 for c in cuts]: put(fx, popfx(), tp, .55)
+put(fx, alarm(), 1.3, .45); put(fx, impact(), 1.2, .6)
+for k in range(3): put(fx, popfx(), 7.5+k*.3, .35)
+put(fx, impact(), 11.1, .6)
+for k in range(8): put(fx, popfx(), 15.3+k*.15, .25)
+put(fx, whoosh(), 17.0, .6); put(fx, coin(), 18.2, .6)
+put(fx, impact(), 21.0, .6); put(fx, coin(), 24.7, .8); put(fx, impact(), 24.65, .7)
+sf.write('bed.wav', np.stack([m * .3 + fx, m * .3 + fx], 1).astype(np.float32), sr)
