@@ -1,0 +1,244 @@
+{
+ "id": "2026-12-17-pm-ice-melt",
+ "header": "WHAT IF",
+ "script": "What if all the ice on Earth melted? Not overnight. Scientists say it could take more than five thousand years. But in the end, the oceans would rise about two hundred thirty feet. That's as tall as a twenty story building. Miami? Gone. Most of Florida, underwater. London and Venice, swallowed by the sea. Most of that water comes from one place. Antarctica holds about ninety percent of the world's ice. Greenland alone would add over twenty feet. The twist? The ice floating at the North Pole barely matters. It's already in the water. So what if all the ice melted?",
+ "images": {
+  "pole.jpg": "repo:assets/earth-stop/pole.jpg",
+  "earth.jpg": "repo:assets/sun-vanish/earth.jpg",
+  "miami.jpg": "repo:assets/ice-melt/miami.jpg",
+  "florida.jpg": "repo:assets/ice-melt/florida.jpg",
+  "venice.jpg": "repo:assets/ice-melt/venice.jpg",
+  "london.jpg": "repo:assets/ice-melt/london.jpg",
+  "greenland.jpg": "repo:assets/ice-melt/greenland.jpg",
+  "arctic.jpg": "repo:assets/ice-melt/arctic.jpg"
+ },
+ "shots": [
+  {
+   "t": 0,
+   "type": "slam",
+   "p": {
+    "bg": "img/pole.jpg",
+    "lines": [
+     "WHAT IF",
+     "ALL ICE",
+     "MELTS?"
+    ],
+    "sub": "ON EARTH"
+   }
+  },
+  {
+   "at": "Not overnight",
+   "type": "slam",
+   "p": {
+    "bg": "img/greenland.jpg",
+    "lines": [
+     "SLOWLY"
+    ],
+    "sub": "NOT OVERNIGHT",
+    "glitch": 1
+   }
+  },
+  {
+   "at": "Scientists say it",
+   "type": "counter",
+   "p": {
+    "val": 5000,
+    "suffix": "+ YRS",
+    "label": "TO MELT IT ALL",
+    "bg": "img/greenland.jpg"
+   }
+  },
+  {
+   "at": "But in the end",
+   "type": "photo",
+   "p": {
+    "img": "img/greenland.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.3,
+    "tag": "GREENLAND ICE SHEET"
+   }
+  },
+  {
+   "at": "the oceans would",
+   "type": "counter",
+   "p": {
+    "val": 230,
+    "suffix": " FT",
+    "label": "SEA LEVEL RISE",
+    "bg": "img/earth.jpg"
+   }
+  },
+  {
+   "at": "as tall as",
+   "type": "slam",
+   "p": {
+    "bg": "img/miami.jpg",
+    "lines": [
+     "20",
+     "STORIES"
+    ],
+    "sub": "OF WATER",
+    "stag": 1
+   }
+  },
+  {
+   "at": "Miami Gone",
+   "type": "slam",
+   "p": {
+    "bg": "img/miami.jpg",
+    "lines": [
+     "MIAMI?",
+     "GONE."
+    ],
+    "stag": 1
+   }
+  },
+  {
+   "at": "Most of Florida",
+   "type": "photo",
+   "p": {
+    "img": "img/florida.jpg",
+    "fx": 0.55,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.3,
+    "tag": "MOST OF FLORIDA"
+   }
+  },
+  {
+   "at": "underwater",
+   "type": "slam",
+   "p": {
+    "bg": "img/florida.jpg",
+    "lines": [
+     "UNDER",
+     "WATER"
+    ],
+    "glitch": 1
+   }
+  },
+  {
+   "at": "London and Venice",
+   "type": "photo",
+   "p": {
+    "img": "img/london.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.35,
+    "tag": "LONDON FROM SPACE"
+   }
+  },
+  {
+   "at": "swallowed by the",
+   "type": "photo",
+   "p": {
+    "img": "img/venice.jpg",
+    "fx": 0.6,
+    "fy": 0.5,
+    "z0": 1.3,
+    "z1": 1.0,
+    "tag": "VENICE FROM SPACE"
+   }
+  },
+  {
+   "at": "Most of that",
+   "type": "slam",
+   "p": {
+    "bg": "img/pole.jpg",
+    "lines": [
+     "ONE",
+     "PLACE"
+    ],
+    "stag": 1
+   }
+  },
+  {
+   "at": "Antarctica holds about",
+   "type": "photo",
+   "p": {
+    "img": "img/pole.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.25,
+    "big": "90%",
+    "bigsub": "OF THE WORLD'S ICE"
+   }
+  },
+  {
+   "at": "Greenland alone would",
+   "type": "counter",
+   "p": {
+    "val": 20,
+    "suffix": "+ FT",
+    "label": "GREENLAND ALONE",
+    "bg": "img/greenland.jpg"
+   }
+  },
+  {
+   "at": "The twist",
+   "type": "slam",
+   "p": {
+    "lines": [
+     "TWIST"
+    ],
+    "sub": "THE NORTH POLE",
+    "glitch": 1,
+    "sfx": "cin_ping_riser"
+   }
+  },
+  {
+   "at": "The ice floating",
+   "type": "photo",
+   "p": {
+    "img": "img/arctic.jpg",
+    "fx": 0.5,
+    "fy": 0.45,
+    "z0": 1.0,
+    "z1": 1.3,
+    "tag": "FLOATING SEA ICE"
+   }
+  },
+  {
+   "at": "barely matters",
+   "type": "slam",
+   "p": {
+    "bg": "img/arctic.jpg",
+    "lines": [
+     "BARELY",
+     "ANY"
+    ],
+    "sub": "SEA LEVEL RISE",
+    "stag": 1
+   }
+  },
+  {
+   "at": "already in the",
+   "type": "slam",
+   "p": {
+    "bg": "img/arctic.jpg",
+    "lines": [
+     "IN THE",
+     "WATER"
+    ],
+    "sub": "ALREADY"
+   }
+  },
+  {
+   "at": "So what if",
+   "type": "slam",
+   "p": {
+    "bg": "img/pole.jpg",
+    "lines": [
+     "WHAT IF",
+     "ALL ICE",
+     "MELTS?"
+    ],
+    "sub": "ON EARTH"
+   }
+  }
+ ]
+}
