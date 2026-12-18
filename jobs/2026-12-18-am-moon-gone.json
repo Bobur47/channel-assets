@@ -94,9 +94,9 @@
    "p": {
     "bg": "img/eclipse.jpg",
     "lines": [
-     "GONE",
-     "FOREVER"
+     "GONE."
     ],
+    "sub": "FOREVER",
     "glitch": 1
    }
   },
@@ -128,8 +128,8 @@
    "at": "Without it over",
    "type": "counter",
    "p": {
-    "val": 100000,
-    "suffix": "+ YRS",
+    "val": 100,
+    "suffix": "K+ YRS",
     "label": "OVER TIME",
     "bg": "img/earth.jpg"
    }
