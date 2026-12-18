@@ -1,0 +1,244 @@
+{
+ "id": "2026-12-18-am-moon-gone",
+ "header": "WHAT IF",
+ "script": "What if the Moon vanished tonight? At first, you'd barely notice. Nights get darker. The Moon does most of the pulling on our tides. Without it, the Sun alone makes tides less than half as big. Solar eclipses? Gone forever. But the real danger is slower. The Moon keeps Earth's tilt steady, at about twenty three degrees. Without it, over hundreds of thousands of years, that tilt could wobble wildly. Seasons, out of control. Look at Mars. No big moon. Scientists think its tilt swings from ten to sixty degrees. The twist? The Moon is already leaving. About one and a half inches every year. So what if it vanished tonight?",
+ "images": {
+  "fundy.jpg": "repo:assets/moon-gone/fundy.jpg",
+  "mars.jpg": "repo:assets/moon-gone/mars.jpg",
+  "milky.jpg": "repo:assets/moon-gone/milky.jpg",
+  "laser.jpg": "repo:assets/moon-gone/laser.jpg",
+  "eclipse.jpg": "repo:assets/moon-gone/eclipse.jpg",
+  "moon.jpg": "repo:assets/sun-vanish/moon.jpg",
+  "earth.jpg": "repo:assets/sun-vanish/earth.jpg",
+  "night.jpg": "repo:assets/sun-vanish/night.jpg"
+ },
+ "shots": [
+  {
+   "t": 0,
+   "type": "slam",
+   "p": {
+    "bg": "img/moon.jpg",
+    "lines": [
+     "WHAT IF",
+     "THE MOON",
+     "VANISHED?"
+    ],
+    "sub": "TONIGHT"
+   }
+  },
+  {
+   "at": "At first",
+   "type": "photo",
+   "p": {
+    "img": "img/earth.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.3,
+    "tag": "AT FIRST: NOTHING"
+   }
+  },
+  {
+   "at": "Nights get darker",
+   "type": "photo",
+   "p": {
+    "img": "img/milky.jpg",
+    "fx": 0.5,
+    "fy": 0.4,
+    "z0": 1.0,
+    "z1": 1.3,
+    "tag": "NO MOONLIGHT",
+    "night": 1
+   }
+  },
+  {
+   "at": "The Moon does most",
+   "type": "photo",
+   "p": {
+    "img": "img/fundy.jpg",
+    "fx": 0.6,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.3,
+    "tag": "LOW TIDE, BAY OF FUNDY"
+   }
+  },
+  {
+   "at": "Without it the Sun",
+   "type": "slam",
+   "p": {
+    "bg": "img/fundy.jpg",
+    "lines": [
+     "TIDES",
+     "< HALF"
+    ],
+    "sub": "THE SUN ALONE",
+    "stag": 1
+   }
+  },
+  {
+   "at": "Solar eclipses",
+   "type": "photo",
+   "p": {
+    "img": "img/eclipse.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.5,
+    "tag": "TOTAL SOLAR ECLIPSE 2017"
+   }
+  },
+  {
+   "at": "Gone forever",
+   "type": "slam",
+   "p": {
+    "bg": "img/eclipse.jpg",
+    "lines": [
+     "GONE",
+     "FOREVER"
+    ],
+    "glitch": 1
+   }
+  },
+  {
+   "at": "But the real",
+   "type": "slam",
+   "p": {
+    "bg": "img/earth.jpg",
+    "lines": [
+     "SLOWER"
+    ],
+    "sub": "THE REAL DANGER"
+   }
+  },
+  {
+   "at": "The Moon keeps",
+   "type": "photo",
+   "p": {
+    "img": "img/earth.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.2,
+    "z1": 1.0,
+    "big": "23°",
+    "bigsub": "EARTH'S TILT"
+   }
+  },
+  {
+   "at": "Without it over",
+   "type": "counter",
+   "p": {
+    "val": 100000,
+    "suffix": "+ YRS",
+    "label": "OVER TIME",
+    "bg": "img/earth.jpg"
+   }
+  },
+  {
+   "at": "that tilt could",
+   "type": "slam",
+   "p": {
+    "bg": "img/earth.jpg",
+    "lines": [
+     "WOBBLE"
+    ],
+    "glitch": 1
+   }
+  },
+  {
+   "at": "Seasons out of",
+   "type": "slam",
+   "p": {
+    "bg": "img/night.jpg",
+    "lines": [
+     "SEASONS"
+    ],
+    "sub": "OUT OF CONTROL",
+    "stag": 1
+   }
+  },
+  {
+   "at": "Look at Mars",
+   "type": "photo",
+   "p": {
+    "img": "img/mars.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.3,
+    "tag": "MARS (NASA VIKING)"
+   }
+  },
+  {
+   "at": "No big moon",
+   "type": "slam",
+   "p": {
+    "bg": "img/mars.jpg",
+    "lines": [
+     "NO BIG",
+     "MOON"
+    ]
+   }
+  },
+  {
+   "at": "Scientists think its",
+   "type": "counter",
+   "p": {
+    "val": 60,
+    "suffix": "°",
+    "label": "MARS TILT: 10° TO 60°",
+    "bg": "img/mars.jpg"
+   }
+  },
+  {
+   "at": "The twist",
+   "type": "slam",
+   "p": {
+    "lines": [
+     "TWIST"
+    ],
+    "sub": "IT IS LEAVING",
+    "glitch": 1,
+    "sfx": "cin_ping_riser"
+   }
+  },
+  {
+   "at": "The Moon is already",
+   "type": "photo",
+   "p": {
+    "img": "img/laser.jpg",
+    "fx": 0.6,
+    "fy": 0.45,
+    "z0": 1.0,
+    "z1": 1.3,
+    "tag": "APOLLO 11 LASER MIRROR"
+   }
+  },
+  {
+   "at": "About one and",
+   "type": "photo",
+   "p": {
+    "img": "img/moon.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.3,
+    "z1": 1.0,
+    "big": "1.5 IN",
+    "bigsub": "FARTHER EVERY YEAR"
+   }
+  },
+  {
+   "at": "So what if",
+   "type": "slam",
+   "p": {
+    "bg": "img/moon.jpg",
+    "lines": [
+     "WHAT IF",
+     "THE MOON",
+     "VANISHED?"
+    ],
+    "sub": "TONIGHT"
+   }
+  }
+ ]
+}
