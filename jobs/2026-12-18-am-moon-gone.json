@@ -20,8 +20,8 @@
     "bg": "img/moon.jpg",
     "lines": [
      "WHAT IF",
-     "THE MOON",
-     "VANISHED?"
+     "MOON",
+     "GONE?"
     ],
     "sub": "TONIGHT"
    }
@@ -186,7 +186,7 @@
    "p": {
     "val": 60,
     "suffix": "°",
-    "label": "MARS TILT: 10° TO 60°",
+    "label": "MARS: 10° TO 60°",
     "bg": "img/mars.jpg"
    }
   },
@@ -224,7 +224,7 @@
     "z0": 1.3,
     "z1": 1.0,
     "big": "1.5 IN",
-    "bigsub": "FARTHER EVERY YEAR"
+    "bigsub": "PER YEAR"
    }
   },
   {
@@ -234,8 +234,8 @@
     "bg": "img/moon.jpg",
     "lines": [
      "WHAT IF",
-     "THE MOON",
-     "VANISHED?"
+     "MOON",
+     "GONE?"
     ],
     "sub": "TONIGHT"
    }
