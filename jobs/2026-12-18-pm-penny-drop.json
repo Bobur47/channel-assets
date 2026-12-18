@@ -1,0 +1,236 @@
+{
+ "id": "2026-12-18-pm-penny-drop",
+ "header": "WHAT IF",
+ "script": "What if you dropped a penny from the top of the Empire State Building? Twelve hundred fifty feet. With no air, it would hit the sidewalk at almost two hundred miles per hour. Deadly, right? Wrong. A penny is light and flat. It flips and flutters. After about fifty feet, it stops speeding up. That's terminal velocity. Experts estimate just twenty five to sixty five miles per hour. MythBusters tested pennies at that speed. It stung. That's it. And updrafts around the tower may not even let it reach the street. The real danger? A pen. It can fall like a dart. So, what if you dropped that penny?",
+ "images": {
+  "esb.jpg": "repo:assets/penny-drop/esb.jpg",
+  "esbnight.jpg": "repo:assets/penny-drop/esbnight.jpg",
+  "view1.jpg": "repo:assets/penny-drop/view1.jpg",
+  "view2.jpg": "repo:assets/penny-drop/view2.jpg",
+  "penny.jpg": "repo:assets/penny-drop/penny.jpg",
+  "pile.jpg": "repo:assets/penny-drop/pile.jpg",
+  "pens.jpg": "repo:assets/penny-drop/pens.jpg"
+ },
+ "shots": [
+  {
+   "t": 0,
+   "type": "slam",
+   "p": {
+    "bg": "img/view2.jpg",
+    "lines": [
+     "WHAT IF",
+     "PENNY",
+     "DROPS?"
+    ],
+    "sub": "FROM 1,250 FT"
+   }
+  },
+  {
+   "at": "Twelve hundred fifty",
+   "type": "counter",
+   "p": {
+    "val": 1250,
+    "suffix": " FT",
+    "label": "TO THE STREET",
+    "bg": "img/esb.jpg"
+   }
+  },
+  {
+   "at": "With no air",
+   "type": "photo",
+   "p": {
+    "img": "img/penny.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.35,
+    "tag": "IN THEORY: NO AIR"
+   }
+  },
+  {
+   "at": "almost two hundred",
+   "type": "counter",
+   "p": {
+    "val": 200,
+    "suffix": " MPH",
+    "label": "IN A VACUUM",
+    "bg": "img/view1.jpg"
+   }
+  },
+  {
+   "at": "Deadly right",
+   "type": "slam",
+   "p": {
+    "bg": "img/esbnight.jpg",
+    "lines": [
+     "DEADLY?"
+    ]
+   }
+  },
+  {
+   "at": "Wrong",
+   "type": "slam",
+   "p": {
+    "bg": "img/penny.jpg",
+    "lines": [
+     "WRONG."
+    ],
+    "glitch": 1
+   }
+  },
+  {
+   "at": "A penny is light",
+   "type": "photo",
+   "p": {
+    "img": "img/penny.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.3,
+    "z1": 1.0,
+    "tag": "LIGHT AND FLAT"
+   }
+  },
+  {
+   "at": "It flips and",
+   "type": "photo",
+   "p": {
+    "img": "img/pile.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.3,
+    "tag": "IT FLUTTERS"
+   }
+  },
+  {
+   "at": "After about fifty",
+   "type": "slam",
+   "p": {
+    "bg": "img/view1.jpg",
+    "lines": [
+     "50 FT"
+    ],
+    "sub": "THEN NO FASTER"
+   }
+  },
+  {
+   "at": "That's terminal velocity",
+   "type": "slam",
+   "p": {
+    "bg": "img/view1.jpg",
+    "lines": [
+     "MAX",
+     "SPEED"
+    ],
+    "sub": "TERMINAL VELOCITY",
+    "stag": 1
+   }
+  },
+  {
+   "at": "Experts estimate just",
+   "type": "counter",
+   "p": {
+    "val": 65,
+    "suffix": " MPH",
+    "label": "ESTIMATE: 25-65",
+    "bg": "img/view2.jpg"
+   }
+  },
+  {
+   "at": "MythBusters tested",
+   "type": "slam",
+   "p": {
+    "bg": "img/pile.jpg",
+    "lines": [
+     "TESTED"
+    ],
+    "sub": "MYTHBUSTERS, 2003"
+   }
+  },
+  {
+   "at": "It stung",
+   "type": "slam",
+   "p": {
+    "bg": "img/penny.jpg",
+    "lines": [
+     "IT",
+     "STUNG."
+    ],
+    "sub": "THAT'S IT",
+    "stag": 1
+   }
+  },
+  {
+   "at": "And updrafts around",
+   "type": "photo",
+   "p": {
+    "img": "img/view2.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.3,
+    "tag": "UPDRAFTS AT THE TOP"
+   }
+  },
+  {
+   "at": "may not even",
+   "type": "photo",
+   "p": {
+    "img": "img/esb.jpg",
+    "fx": 0.5,
+    "fy": 0.4,
+    "z0": 1.3,
+    "z1": 1.0,
+    "tag": "MAY NEVER REACH THE STREET"
+   }
+  },
+  {
+   "at": "The real danger",
+   "type": "slam",
+   "p": {
+    "lines": [
+     "REAL",
+     "DANGER?"
+    ],
+    "sfx": "cin_ping_riser"
+   }
+  },
+  {
+   "at": "A pen It can",
+   "type": "photo",
+   "p": {
+    "img": "img/pens.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.4,
+    "tag": "A PEN"
+   }
+  },
+  {
+   "at": "fall like a dart",
+   "type": "slam",
+   "p": {
+    "bg": "img/pens.jpg",
+    "lines": [
+     "LIKE A",
+     "DART"
+    ],
+    "stag": 1
+   }
+  },
+  {
+   "at": "So what if",
+   "type": "slam",
+   "p": {
+    "bg": "img/view2.jpg",
+    "lines": [
+     "WHAT IF",
+     "PENNY",
+     "DROPS?"
+    ],
+    "sub": "FROM 1,250 FT"
+   }
+  }
+ ]
+}
