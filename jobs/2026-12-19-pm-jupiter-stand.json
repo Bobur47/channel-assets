@@ -1,7 +1,7 @@
 {
  "id": "2026-12-19-pm-jupiter-stand",
  "header": "WHAT IF",
- "script": "What if you tried to stand on Jupiter? Bad news. There's nothing to stand on. Jupiter has no solid surface. Just gas, getting thicker and thicker. More than a thousand Earths could fit inside it. Step off your spaceship, and you start falling. If you weigh one hundred pounds at home, you'd weigh about two hundred forty there. Winds scream past at over four hundred miles per hour. In nineteen ninety five, NASA dropped a probe in. It fell about ninety five miles in fifty eight minutes. Then the pressure crushed it. But here's the twist. You'd never hit the bottom. The gas slowly turns into liquid. So, where would you land?",
+ "script": "What if you tried to stand on Jupiter? Bad news. There's nothing to stand on. Jupiter has no solid surface. Just gas, getting thicker and thicker. More than a thousand Earths could fit inside. Step off your spaceship, and you start falling. If you weigh one hundred pounds, you'd weigh about two hundred forty there. Winds scream past at over four hundred miles per hour. In nineteen ninety five, NASA dropped a probe in. It fell about ninety five miles in fifty eight minutes. Then the pressure crushed it. But here's the twist. You'd never hit the bottom. The gas slowly turns into liquid. So, where would you land?",
  "images": {
   "globe.jpg": "repo:assets/jupiter/globe.jpg",
   "voyager.jpg": "repo:assets/jupiter/voyager.jpg",
@@ -230,7 +230,7 @@
      "WHAT IF",
      "JUPITER"
     ],
-    "sub": "WHERE YOU LAND?"
+    "sub": "YOU STOOD HERE?"
    },
    "at": "So where would"
   }
