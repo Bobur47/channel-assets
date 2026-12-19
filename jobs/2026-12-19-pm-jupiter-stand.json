@@ -1,0 +1,238 @@
+{
+ "id": "2026-12-19-pm-jupiter-stand",
+ "header": "WHAT IF",
+ "script": "What if you tried to stand on Jupiter? Bad news. There's nothing to stand on. Jupiter has no solid surface. Just gas, getting thicker and thicker. More than a thousand Earths could fit inside it. Step off your spaceship, and you start falling. If you weigh one hundred pounds at home, you'd weigh about two hundred forty there. Winds scream past at over four hundred miles per hour. In nineteen ninety five, NASA dropped a probe in. It fell about ninety five miles in fifty eight minutes. Then the pressure crushed it. But here's the twist. You'd never hit the bottom. The gas slowly turns into liquid. So, where would you land?",
+ "images": {
+  "globe.jpg": "repo:assets/jupiter/globe.jpg",
+  "voyager.jpg": "repo:assets/jupiter/voyager.jpg",
+  "grs.jpg": "repo:assets/jupiter/grs.jpg",
+  "pj16.jpg": "repo:assets/jupiter/pj16.jpg",
+  "south.jpg": "repo:assets/jupiter/south.jpg",
+  "probe.jpg": "repo:assets/jupiter/probe.jpg",
+  "earth.jpg": "repo:assets/sun-vanish/earth.jpg"
+ },
+ "shots": [
+  {
+   "type": "slam",
+   "p": {
+    "bg": "img/globe.jpg",
+    "lines": [
+     "WHAT IF",
+     "JUPITER"
+    ],
+    "sub": "YOU STOOD HERE?"
+   },
+   "t": 0
+  },
+  {
+   "type": "slam",
+   "p": {
+    "bg": "img/voyager.jpg",
+    "lines": [
+     "BAD",
+     "NEWS"
+    ],
+    "stag": 1
+   },
+   "at": "Bad news"
+  },
+  {
+   "type": "slam",
+   "p": {
+    "bg": "img/pj16.jpg",
+    "lines": [
+     "NO",
+     "GROUND"
+    ],
+    "stag": 1
+   },
+   "at": "nothing to stand"
+  },
+  {
+   "at": "Jupiter has no solid",
+   "type": "photo",
+   "p": {
+    "img": "img/globe.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.35,
+    "tag": "NO SOLID SURFACE"
+   }
+  },
+  {
+   "at": "Just gas getting",
+   "type": "photo",
+   "p": {
+    "img": "img/voyager.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.3,
+    "tag": "CLOUD TOPS (VOYAGER 1)"
+   }
+  },
+  {
+   "at": "More than a thousand",
+   "type": "counter",
+   "p": {
+    "val": 1000,
+    "suffix": "+",
+    "label": "EARTHS COULD FIT",
+    "bg": "img/globe.jpg"
+   }
+  },
+  {
+   "at": "Step off your",
+   "type": "photo",
+   "p": {
+    "img": "img/pj16.jpg",
+    "fx": 0.5,
+    "fy": 0.4,
+    "z0": 1.0,
+    "z1": 1.4,
+    "tag": "JUNO FLYBY, 2018"
+   }
+  },
+  {
+   "type": "slam",
+   "p": {
+    "bg": "img/grs.jpg",
+    "lines": [
+     "FALLING"
+    ]
+   },
+   "at": "you start falling"
+  },
+  {
+   "at": "If you weigh",
+   "type": "counter",
+   "p": {
+    "val": 100,
+    "suffix": " LB",
+    "label": "ON EARTH",
+    "bg": "img/earth.jpg"
+   }
+  },
+  {
+   "at": "two hundred forty",
+   "type": "counter",
+   "p": {
+    "val": 240,
+    "suffix": " LB",
+    "label": "ON JUPITER",
+    "bg": "img/globe.jpg"
+   }
+  },
+  {
+   "at": "Winds scream",
+   "type": "photo",
+   "p": {
+    "img": "img/grs.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.3,
+    "tag": "GREAT RED SPOT (VOYAGER 1)"
+   }
+  },
+  {
+   "at": "four hundred miles",
+   "type": "counter",
+   "p": {
+    "val": 400,
+    "suffix": "+ MPH",
+    "label": "WINDS",
+    "bg": "img/voyager.jpg"
+   }
+  },
+  {
+   "at": "In nineteen ninety",
+   "type": "card",
+   "p": {
+    "img": "img/probe.jpg",
+    "tag": "ARTIST'S CONCEPT: NASA",
+    "z1": 1.08
+   }
+  },
+  {
+   "at": "It fell about",
+   "type": "counter",
+   "p": {
+    "val": 95,
+    "suffix": " MI",
+    "label": "DOWN",
+    "bg": "img/south.jpg"
+   }
+  },
+  {
+   "at": "fifty eight minutes",
+   "type": "counter",
+   "p": {
+    "val": 58,
+    "suffix": " MIN",
+    "label": "OF DATA",
+    "bg": "img/south.jpg"
+   }
+  },
+  {
+   "type": "slam",
+   "p": {
+    "bg": "img/south.jpg",
+    "lines": [
+     "CRUSHED"
+    ],
+    "sub": "BY THE PRESSURE"
+   },
+   "at": "Then the pressure"
+  },
+  {
+   "type": "slam",
+   "p": {
+    "bg": "img/globe.jpg",
+    "lines": [
+     "THE",
+     "TWIST"
+    ],
+    "sfx": "cin_ping_riser"
+   },
+   "at": "the twist"
+  },
+  {
+   "type": "slam",
+   "p": {
+    "bg": "img/pj16.jpg",
+    "lines": [
+     "NO",
+     "BOTTOM"
+    ],
+    "stag": 1
+   },
+   "at": "never hit the"
+  },
+  {
+   "at": "The gas slowly",
+   "type": "photo",
+   "p": {
+    "img": "img/voyager.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.4,
+    "z1": 1.1,
+    "tag": "GAS TURNS TO LIQUID"
+   }
+  },
+  {
+   "type": "slam",
+   "p": {
+    "bg": "img/globe.jpg",
+    "lines": [
+     "WHAT IF",
+     "JUPITER"
+    ],
+    "sub": "WHERE YOU LAND?"
+   },
+   "at": "So where would"
+  }
+ ]
+}
