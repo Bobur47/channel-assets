@@ -15,7 +15,7 @@
    "t": 0,
    "type": "slam",
    "p": {
-    "bg": "img/real.jpg",
+    "bg": "img/globe.jpg",
     "lines": [
      "WHAT IF",
      "VENUS?"
@@ -175,7 +175,7 @@
    "at": "the twist",
    "type": "slam",
    "p": {
-    "bg": "img/real.jpg",
+    "bg": "img/globe.jpg",
     "lines": [
      "THE",
      "TWIST"
@@ -187,7 +187,7 @@
    "at": "Thirty miles up",
    "type": "slam",
    "p": {
-    "bg": "img/real.jpg",
+    "bg": "img/globe.jpg",
     "lines": [
      "30 MI",
      "UP"
@@ -209,21 +209,18 @@
   },
   {
    "at": "NASA even sketched",
-   "type": "photo",
+   "type": "card",
    "p": {
     "img": "img/havoc.jpg",
-    "fx": 0.45,
-    "fy": 0.5,
-    "z0": 1.0,
-    "z1": 1.25,
-    "tag": "ARTIST'S CONCEPT: NASA"
+    "tag": "ARTIST'S CONCEPT: NASA",
+    "z1": 1.08
    }
   },
   {
    "at": "So would you",
    "type": "slam",
    "p": {
-    "bg": "img/real.jpg",
+    "bg": "img/globe.jpg",
     "lines": [
      "WHAT IF",
      "VENUS?"
