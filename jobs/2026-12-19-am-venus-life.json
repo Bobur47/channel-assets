@@ -1,0 +1,235 @@
+{
+ "id": "2026-12-19-am-venus-life",
+ "header": "WHAT IF",
+ "script": "What if you lived on Venus? First, your calendar breaks. One spin takes two hundred forty three Earth days. One trip around the Sun? Just two hundred twenty five. Your day is longer than your year. And the Sun rises in the west. Now step outside. It's around nine hundred degrees Fahrenheit. Hot enough to melt lead. The air presses down about ninety times harder than on Earth. The toughest lander ever sent survived one hundred twenty seven minutes. Then silence. But here's the twist. Thirty miles up, the air pressure feels like home. NASA even sketched floating airships up there. So, would you live on Venus?",
+ "images": {
+  "globe.jpg": "repo:assets/venus/globe.jpg",
+  "real.jpg": "repo:assets/venus/real.jpg",
+  "maat.jpg": "repo:assets/venus/maat.jpg",
+  "sapas.jpg": "repo:assets/venus/sapas.jpg",
+  "havoc.jpg": "repo:assets/venus/havoc2.jpg",
+  "sun.jpg": "repo:assets/sun-vanish/sun.jpg"
+ },
+ "shots": [
+  {
+   "t": 0,
+   "type": "slam",
+   "p": {
+    "bg": "img/real.jpg",
+    "lines": [
+     "WHAT IF",
+     "VENUS?"
+    ],
+    "sub": "YOU LIVED HERE"
+   }
+  },
+  {
+   "at": "First your calendar",
+   "type": "photo",
+   "p": {
+    "img": "img/globe.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.3,
+    "tag": "UNDER THE CLOUDS (RADAR)"
+   }
+  },
+  {
+   "at": "One spin takes",
+   "type": "counter",
+   "p": {
+    "val": 243,
+    "suffix": " DAYS",
+    "label": "ONE DAY",
+    "bg": "img/globe.jpg"
+   }
+  },
+  {
+   "at": "One trip around",
+   "type": "counter",
+   "p": {
+    "val": 225,
+    "suffix": " DAYS",
+    "label": "ONE YEAR",
+    "bg": "img/real.jpg"
+   }
+  },
+  {
+   "at": "Your day is longer",
+   "type": "slam",
+   "p": {
+    "bg": "img/globe.jpg",
+    "lines": [
+     "DAY >",
+     "YEAR"
+    ],
+    "stag": 1
+   }
+  },
+  {
+   "at": "And the Sun rises",
+   "type": "photo",
+   "p": {
+    "img": "img/sun.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.3,
+    "tag": "SUNRISE: IN THE WEST"
+   }
+  },
+  {
+   "at": "Now step outside",
+   "type": "photo",
+   "p": {
+    "img": "img/maat.jpg",
+    "fx": 0.5,
+    "fy": 0.45,
+    "z0": 1.0,
+    "z1": 1.35,
+    "tag": "RADAR 3D VIEW"
+   }
+  },
+  {
+   "at": "around nine hundred",
+   "type": "counter",
+   "p": {
+    "val": 900,
+    "suffix": "°F",
+    "label": "ON THE SURFACE",
+    "bg": "img/maat.jpg"
+   }
+  },
+  {
+   "at": "Hot enough to",
+   "type": "slam",
+   "p": {
+    "bg": "img/sapas.jpg",
+    "lines": [
+     "MELTS",
+     "LEAD"
+    ],
+    "stag": 1
+   }
+  },
+  {
+   "at": "The air presses",
+   "type": "slam",
+   "p": {
+    "bg": "img/sapas.jpg",
+    "lines": [
+     "90X"
+    ],
+    "sub": "THE PRESSURE"
+   }
+  },
+  {
+   "at": "harder than on",
+   "type": "photo",
+   "p": {
+    "img": "img/sapas.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.3,
+    "z1": 1.0,
+    "tag": "SAPAS MONS (RADAR 3D)"
+   }
+  },
+  {
+   "at": "The toughest lander",
+   "type": "slam",
+   "p": {
+    "bg": "img/maat.jpg",
+    "lines": [
+     "BEST",
+     "LANDER"
+    ],
+    "sub": "VENERA 13, 1982",
+    "stag": 1
+   }
+  },
+  {
+   "at": "one hundred twenty seven",
+   "type": "counter",
+   "p": {
+    "val": 127,
+    "suffix": " MIN",
+    "label": "SURVIVED",
+    "bg": "img/maat.jpg"
+   }
+  },
+  {
+   "at": "Then silence",
+   "type": "slam",
+   "p": {
+    "bg": "img/maat.jpg",
+    "lines": [
+     "THEN",
+     "SILENCE"
+    ],
+    "stag": 1
+   }
+  },
+  {
+   "at": "the twist",
+   "type": "slam",
+   "p": {
+    "bg": "img/real.jpg",
+    "lines": [
+     "THE",
+     "TWIST"
+    ],
+    "sfx": "cin_ping_riser"
+   }
+  },
+  {
+   "at": "Thirty miles up",
+   "type": "slam",
+   "p": {
+    "bg": "img/real.jpg",
+    "lines": [
+     "30 MI",
+     "UP"
+    ],
+    "sub": "PRESSURE LIKE HOME"
+   }
+  },
+  {
+   "at": "feels like home",
+   "type": "photo",
+   "p": {
+    "img": "img/real.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.4,
+    "z1": 1.1,
+    "tag": "IN THE CLOUDS"
+   }
+  },
+  {
+   "at": "NASA even sketched",
+   "type": "photo",
+   "p": {
+    "img": "img/havoc.jpg",
+    "fx": 0.45,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.25,
+    "tag": "ARTIST'S CONCEPT: NASA"
+   }
+  },
+  {
+   "at": "So would you",
+   "type": "slam",
+   "p": {
+    "bg": "img/real.jpg",
+    "lines": [
+     "WHAT IF",
+     "VENUS?"
+    ],
+    "sub": "YOU LIVED HERE"
+   }
+  }
+ ]
+}
