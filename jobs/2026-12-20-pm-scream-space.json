@@ -1,7 +1,7 @@
 {
  "id": "2026-12-20-pm-scream-space",
  "header": "WHAT IF",
- "script": "What if you screamed in space? As loud as you can. Your friend floats three feet away. And hears nothing. Not a thing. Sound is just molecules bumping into each other. Out here, there's almost nothing to bump. Between galaxies, roughly one particle per cubic meter. But you would hear yourself. Your scream bounces around the air inside your helmet. Want your friend to hear you? Touch your helmet to theirs. The sound can travel through the solid helmets. Or just use the radio. Radio waves don't need air. But here's the twist. Space isn't totally silent. Around one giant black hole, NASA found real sound waves. Fifty seven octaves below middle C. Way too deep for any human ear. So, would anyone hear you scream?",
+ "script": "What if you screamed in space? Your friend floats three feet away. And hears nothing. Sound is molecules bumping into each other. Out here, there's almost nothing to bump. Between galaxies, roughly one particle per cubic meter. But you would hear yourself. Your scream bounces around inside your helmet. Want your friend to hear you? Touch your helmet to theirs. The sound travels through the solid helmets. Or use the radio. Radio waves don't need air. But here's the twist. Space isn't totally silent. Around one giant black hole, NASA found real sound waves. Fifty seven octaves below middle C. Too deep for any human ear. So, would anyone hear you scream?",
  "images": {
   "mccandless.jpg": "repo:assets/scream/mccandless.jpg",
   "visor.jpg": "repo:assets/scream/visor.jpg",
@@ -28,18 +28,6 @@
    "t": 0
   },
   {
-   "at": "As loud as",
-   "type": "photo",
-   "p": {
-    "img": "img/mccandless.jpg",
-    "fx": 0.45,
-    "fy": 0.4,
-    "z0": 1.0,
-    "z1": 1.35,
-    "tag": "AS LOUD AS YOU CAN"
-   }
-  },
-  {
    "at": "Your friend floats",
    "type": "photo",
    "p": {
@@ -64,7 +52,7 @@
    "at": "And hears nothing"
   },
   {
-   "at": "Sound is just",
+   "at": "Sound is molecules",
    "type": "photo",
    "p": {
     "img": "img/earth.jpg",
@@ -171,10 +159,10 @@
     "sub": "SOUND",
     "stag": 1
    },
-   "at": "The sound can"
+   "at": "The sound travels"
   },
   {
-   "at": "Or just use",
+   "at": "Or use the",
    "type": "photo",
    "p": {
     "img": "img/visor.jpg",
@@ -263,7 +251,7 @@
     "sub": "FOR HUMAN EARS",
     "stag": 1
    },
-   "at": "Way too deep"
+   "at": "Too deep for"
   },
   {
    "type": "slam",
