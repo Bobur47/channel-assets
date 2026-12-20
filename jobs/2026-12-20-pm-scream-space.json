@@ -1,0 +1,282 @@
+{
+ "id": "2026-12-20-pm-scream-space",
+ "header": "WHAT IF",
+ "script": "What if you screamed in space? As loud as you can. Your friend floats three feet away. And hears nothing. Not a thing. Sound is just molecules bumping into each other. Out here, there's almost nothing to bump. Between galaxies, roughly one particle per cubic meter. But you would hear yourself. Your scream bounces around the air inside your helmet. Want your friend to hear you? Touch your helmet to theirs. The sound can travel through the solid helmets. Or just use the radio. Radio waves don't need air. But here's the twist. Space isn't totally silent. Around one giant black hole, NASA found real sound waves. Fifty seven octaves below middle C. Way too deep for any human ear. So, would anyone hear you scream?",
+ "images": {
+  "mccandless.jpg": "repo:assets/scream/mccandless.jpg",
+  "visor.jpg": "repo:assets/scream/visor.jpg",
+  "selfie.jpg": "repo:assets/scream/selfie.jpg",
+  "pair.jpg": "repo:assets/scream/pair.jpg",
+  "perseus.jpg": "repo:assets/scream/perseus.jpg",
+  "perseus2.jpg": "repo:assets/scream/perseus2.jpg",
+  "deep.jpg": "repo:assets/scream/deep.jpg",
+  "piers.jpg": "repo:assets/scream/piers.jpg",
+  "earth.jpg": "repo:assets/sun-vanish/earth.jpg"
+ },
+ "shots": [
+  {
+   "type": "slam",
+   "p": {
+    "bg": "img/mccandless.jpg",
+    "lines": [
+     "WHAT IF",
+     "YOU",
+     "SCREAM?"
+    ],
+    "sub": "IN SPACE"
+   },
+   "t": 0
+  },
+  {
+   "at": "As loud as",
+   "type": "photo",
+   "p": {
+    "img": "img/mccandless.jpg",
+    "fx": 0.45,
+    "fy": 0.4,
+    "z0": 1.0,
+    "z1": 1.35,
+    "tag": "AS LOUD AS YOU CAN"
+   }
+  },
+  {
+   "at": "Your friend floats",
+   "type": "photo",
+   "p": {
+    "img": "img/pair.jpg",
+    "fx": 0.75,
+    "fy": 0.6,
+    "z0": 1.0,
+    "z1": 1.3,
+    "tag": "3 FEET AWAY"
+   }
+  },
+  {
+   "type": "slam",
+   "p": {
+    "bg": "img/pair.jpg",
+    "lines": [
+     "HEARS",
+     "NOTHING"
+    ],
+    "stag": 1
+   },
+   "at": "And hears nothing"
+  },
+  {
+   "at": "Sound is just",
+   "type": "photo",
+   "p": {
+    "img": "img/earth.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.3,
+    "tag": "ON EARTH, AIR CARRIES SOUND"
+   }
+  },
+  {
+   "type": "slam",
+   "p": {
+    "bg": "img/deep.jpg",
+    "lines": [
+     "NO",
+     "AIR"
+    ],
+    "sub": "NOTHING TO BUMP",
+    "stag": 1
+   },
+   "at": "Out here"
+  },
+  {
+   "at": "Between galaxies",
+   "type": "photo",
+   "p": {
+    "img": "img/deep.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.4,
+    "tag": "HUBBLE ULTRA DEEP FIELD"
+   }
+  },
+  {
+   "at": "one particle per",
+   "type": "counter",
+   "p": {
+    "val": 1,
+    "suffix": "",
+    "label": "PARTICLE PER CUBIC METER",
+    "bg": "img/deep.jpg"
+   }
+  },
+  {
+   "type": "slam",
+   "p": {
+    "bg": "img/selfie.jpg",
+    "lines": [
+     "YOU",
+     "HEAR",
+     "YOU"
+    ],
+    "stag": 1
+   },
+   "at": "But you would"
+  },
+  {
+   "at": "Your scream bounces",
+   "type": "photo",
+   "p": {
+    "img": "img/selfie.jpg",
+    "fx": 0.45,
+    "fy": 0.4,
+    "z0": 1.0,
+    "z1": 1.3,
+    "tag": "AIR INSIDE THE HELMET"
+   }
+  },
+  {
+   "type": "slam",
+   "p": {
+    "bg": "img/visor.jpg",
+    "lines": [
+     "HOW",
+     "TO",
+     "TALK?"
+    ],
+    "stag": 1
+   },
+   "at": "Want your friend"
+  },
+  {
+   "at": "Touch your helmet",
+   "type": "photo",
+   "p": {
+    "img": "img/piers.jpg",
+    "fx": 0.75,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.3,
+    "tag": "HELMET TO HELMET"
+   }
+  },
+  {
+   "type": "slam",
+   "p": {
+    "bg": "img/piers.jpg",
+    "lines": [
+     "SOLIDS",
+     "CARRY"
+    ],
+    "sub": "SOUND",
+    "stag": 1
+   },
+   "at": "The sound can"
+  },
+  {
+   "at": "Or just use",
+   "type": "photo",
+   "p": {
+    "img": "img/visor.jpg",
+    "fx": 0.4,
+    "fy": 0.55,
+    "z0": 1.0,
+    "z1": 1.3,
+    "tag": "OR USE THE RADIO"
+   }
+  },
+  {
+   "type": "slam",
+   "p": {
+    "bg": "img/pair.jpg",
+    "lines": [
+     "RADIO"
+    ],
+    "sub": "NEEDS NO AIR",
+    "stag": 1
+   },
+   "at": "Radio waves"
+  },
+  {
+   "type": "slam",
+   "p": {
+    "bg": "img/perseus.jpg",
+    "lines": [
+     "THE",
+     "TWIST"
+    ],
+    "sfx": "cin_ping_riser"
+   },
+   "at": "the twist"
+  },
+  {
+   "type": "slam",
+   "p": {
+    "bg": "img/perseus.jpg",
+    "lines": [
+     "NOT",
+     "SILENT"
+    ],
+    "stag": 1
+   },
+   "at": "totally silent"
+  },
+  {
+   "at": "Around one giant",
+   "type": "photo",
+   "p": {
+    "img": "img/perseus.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.4,
+    "tag": "PERSEUS CLUSTER (CHANDRA)"
+   }
+  },
+  {
+   "at": "found real sound",
+   "type": "card",
+   "p": {
+    "img": "img/perseus2.jpg",
+    "tag": "REAL SOUND WAVES IN GAS",
+    "z1": 1.2
+   }
+  },
+  {
+   "at": "Fifty seven octaves",
+   "type": "counter",
+   "p": {
+    "val": 57,
+    "suffix": "",
+    "label": "OCTAVES BELOW MIDDLE C",
+    "bg": "img/perseus.jpg"
+   }
+  },
+  {
+   "type": "slam",
+   "p": {
+    "bg": "img/perseus.jpg",
+    "lines": [
+     "TOO",
+     "DEEP"
+    ],
+    "sub": "FOR HUMAN EARS",
+    "stag": 1
+   },
+   "at": "Way too deep"
+  },
+  {
+   "type": "slam",
+   "p": {
+    "bg": "img/mccandless.jpg",
+    "lines": [
+     "WHAT IF",
+     "YOU",
+     "SCREAM?"
+    ],
+    "sub": "WOULD ANYONE HEAR?"
+   },
+   "at": "So would anyone"
+  }
+ ]
+}
