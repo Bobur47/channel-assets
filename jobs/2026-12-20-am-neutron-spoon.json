@@ -1,0 +1,240 @@
+{
+ "id": "2026-12-20-am-neutron-spoon",
+ "header": "WHAT IF",
+ "script": "What if a teaspoon of neutron star landed on Earth? This tiny spoonful would weigh about a billion tons. As much as a mountain. Where does it come from? A giant star explodes. Its core collapses into a ball just twelve miles wide. But it holds more mass than our Sun. Now drop the spoon. No table can hold it. Not even the ground. In theory, it punches through the crust and keeps sinking toward the core. But here's the twist. It might never get that far. Without the star's gravity squeezing it, the matter would expand. Violently. So, would you hold the spoon?",
+ "images": {
+  "manhattan.jpg": "repo:assets/neutron-spoon/manhattan.jpg",
+  "fields.jpg": "repo:assets/neutron-spoon/fields.jpg",
+  "magnetar.jpg": "repo:assets/neutron-spoon/magnetar.jpg",
+  "crab.jpg": "repo:assets/neutron-spoon/crab.jpg",
+  "everest.jpg": "repo:assets/neutron-spoon/everest.jpg",
+  "spoon.jpg": "repo:assets/neutron-spoon/spoon.jpg",
+  "wind.jpg": "repo:assets/neutron-spoon/wind.jpg",
+  "earth.jpg": "repo:assets/sun-vanish/earth.jpg",
+  "sun.jpg": "repo:assets/sun-vanish/sun.jpg",
+  "cutaway.jpg": "repo:assets/earth-hole/cutaway.jpg"
+ },
+ "shots": [
+  {
+   "t": 0,
+   "type": "slam",
+   "p": {
+    "bg": "img/fields.jpg",
+    "lines": [
+     "WHAT IF",
+     "1 SPOON"
+    ],
+    "sub": "OF NEUTRON STAR?"
+   }
+  },
+  {
+   "at": "This tiny spoonful",
+   "type": "card",
+   "p": {
+    "img": "img/spoon.jpg",
+    "tag": "ONE TEASPOON",
+    "z1": 1.1
+   }
+  },
+  {
+   "at": "about a billion tons",
+   "type": "slam",
+   "p": {
+    "bg": "img/everest.jpg",
+    "lines": [
+     "1",
+     "BILLION"
+    ],
+    "sub": "TONS",
+    "stag": 1
+   }
+  },
+  {
+   "at": "As much as a",
+   "type": "photo",
+   "p": {
+    "img": "img/everest.jpg",
+    "fx": 0.5,
+    "fy": 0.4,
+    "z0": 1.0,
+    "z1": 1.35,
+    "tag": "AS HEAVY AS A MOUNTAIN"
+   }
+  },
+  {
+   "at": "Where does it",
+   "type": "slam",
+   "p": {
+    "bg": "img/crab.jpg",
+    "lines": [
+     "WHERE",
+     "FROM?"
+    ],
+    "stag": 1
+   }
+  },
+  {
+   "at": "A giant star",
+   "type": "photo",
+   "p": {
+    "img": "img/crab.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.4,
+    "tag": "CRAB NEBULA (HUBBLE)"
+   }
+  },
+  {
+   "at": "Its core collapses",
+   "type": "photo",
+   "p": {
+    "img": "img/manhattan.jpg",
+    "fx": 0.62,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.25,
+    "tag": "ARTIST'S CONCEPT: NASA"
+   }
+  },
+  {
+   "at": "twelve miles wide",
+   "type": "counter",
+   "p": {
+    "val": 12,
+    "suffix": " MI",
+    "label": "ACROSS",
+    "bg": "img/manhattan.jpg"
+   }
+  },
+  {
+   "at": "But it holds",
+   "type": "slam",
+   "p": {
+    "bg": "img/sun.jpg",
+    "lines": [
+     "HEAVIER",
+     "THAN"
+    ],
+    "sub": "OUR SUN",
+    "stag": 1
+   }
+  },
+  {
+   "at": "Now drop the",
+   "type": "card",
+   "p": {
+    "img": "img/spoon.jpg",
+    "tag": "NOW DROP IT",
+    "z1": 1.2
+   }
+  },
+  {
+   "at": "No table can",
+   "type": "slam",
+   "p": {
+    "bg": "img/magnetar.jpg",
+    "lines": [
+     "NO",
+     "TABLE"
+    ],
+    "stag": 1
+   }
+  },
+  {
+   "at": "Not even the",
+   "type": "slam",
+   "p": {
+    "bg": "img/earth.jpg",
+    "lines": [
+     "NOT",
+     "EVEN",
+     "GROUND"
+    ],
+    "stag": 1
+   }
+  },
+  {
+   "at": "In theory it punches",
+   "type": "photo",
+   "p": {
+    "img": "img/earth.jpg",
+    "fx": 0.5,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.4,
+    "tag": "IN THEORY"
+   }
+  },
+  {
+   "at": "keeps sinking toward",
+   "type": "card",
+   "p": {
+    "img": "img/cutaway.jpg",
+    "tag": "SINKING TO THE CORE",
+    "z1": 1.3
+   }
+  },
+  {
+   "at": "the twist",
+   "type": "slam",
+   "p": {
+    "bg": "img/fields.jpg",
+    "lines": [
+     "THE",
+     "TWIST"
+    ],
+    "sfx": "cin_ping_riser"
+   }
+  },
+  {
+   "at": "It might never",
+   "type": "slam",
+   "p": {
+    "bg": "img/crab.jpg",
+    "lines": [
+     "NEVER",
+     "GETS",
+     "THERE"
+    ],
+    "stag": 1
+   }
+  },
+  {
+   "at": "Without the",
+   "type": "photo",
+   "p": {
+    "img": "img/magnetar.jpg",
+    "fx": 0.4,
+    "fy": 0.5,
+    "z0": 1.0,
+    "z1": 1.3,
+    "tag": "SQUEEZED BY GRAVITY"
+   }
+  },
+  {
+   "at": "the matter would",
+   "type": "slam",
+   "p": {
+    "bg": "img/wind.jpg",
+    "lines": [
+     "BOOM"
+    ],
+    "sub": "IT EXPANDS",
+    "glitch": 1
+   }
+  },
+  {
+   "at": "So would you",
+   "type": "slam",
+   "p": {
+    "bg": "img/fields.jpg",
+    "lines": [
+     "WHAT IF",
+     "1 SPOON"
+    ],
+    "sub": "WOULD YOU HOLD IT?"
+   }
+  }
+ ]
+}
