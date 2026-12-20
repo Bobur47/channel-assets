@@ -1,0 +1,114 @@
+{
+ "id": "tts-2026-12-20-lift-ep1-v2",
+ "gap": 0.28,
+ "lines": [
+  {
+   "text": "Если лифт под вами рухнул вниз, не прыгайте.",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+10%",
+   "pitch": "-8Hz"
+  },
+  {
+   "text": "Сами того не зная, вы уже стоите в самой опасной позе.",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+10%",
+   "pitch": "-8Hz"
+  },
+  {
+   "text": "Марк, двадцать пять лет. Четырнадцатый этаж. Полночь.",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+10%",
+   "pitch": "-8Hz"
+  },
+  {
+   "text": "Щелчок троса. Свет гаснет. Кабина проваливается на метр и встаёт.",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+10%",
+   "pitch": "-8Hz"
+  },
+  {
+   "text": "Помогите! Кто-нибудь! Помогите!",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+24%",
+   "pitch": "+22Hz"
+  },
+  {
+   "text": "Первый порыв Марка — подпрыгнуть в момент удара. Нельзя.",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+10%",
+   "pitch": "-8Hz"
+  },
+  {
+   "text": "Секунду вы не угадаете, а колени сломаются в любом случае.",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+10%",
+   "pitch": "-8Hz"
+  },
+  {
+   "text": "Правило первое. Лечь на пол, на спину, руки в стороны.",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+10%",
+   "pitch": "-8Hz"
+  },
+  {
+   "text": "Удар разойдётся по всему телу, а не по ногам.",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+10%",
+   "pitch": "-8Hz"
+  },
+  {
+   "text": "Правило второе. Не открывать двери. Между этажами — шахта.",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+10%",
+   "pitch": "-8Hz"
+  },
+  {
+   "text": "Телефон. Одна полоска сети. Он звонит диспетчеру.",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+10%",
+   "pitch": "-8Hz"
+  },
+  {
+   "text": "Гудки. Никто не берёт.",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+10%",
+   "pitch": "-8Hz"
+  },
+  {
+   "text": "На бумаге его достанут через пятнадцать минут. Была лишь одна проблема.",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+10%",
+   "pitch": "-8Hz"
+  },
+  {
+   "text": "Сверху, по крыше кабины, кто-то медленно идёт.",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+10%",
+   "pitch": "-8Hz"
+  },
+  {
+   "text": "Шаги останавливаются прямо над люком.",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+10%",
+   "pitch": "-8Hz"
+  },
+  {
+   "text": "И тихий голос шепчет:",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+10%",
+   "pitch": "-8Hz"
+  },
+  {
+   "text": "Марк… не кричи.",
+   "voice": "ru-RU-SvetlanaNeural",
+   "rate": "-18%",
+   "pitch": "-14Hz"
+  },
+  {
+   "text": "Он никому не говорил, в каком он лифте.",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+10%",
+   "pitch": "-8Hz"
+  }
+ ]
+}
