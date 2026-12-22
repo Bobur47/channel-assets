@@ -1,0 +1,12 @@
+cuts = [3.3, 9.3, 12.95, 15.75, 22.3, 24.15, 27.5]
+for c in cuts: put(fx, whoosh(), c - .2, .5)
+for tp in [0.1]+[c+.05 for c in cuts]: put(fx, popfx(), tp, .55)
+put(fx, impact(), 0.4, .6)
+put(fx, impact(), 8.15, .7)
+put(fx, impact(), 11.8, .6)
+put(fx, popfx(), 14.0, .7)
+put(fx, popfx(), 18.2, .6)
+for k in range(5): put(fx, popfx(), 19.0+k*.6, .3)
+put(fx, impact(), 22.4, .6)
+for k in range(6): put(fx, coin(), 25.3+k*.2, .35)
+put(fx, impact(), 26.5, .7)
