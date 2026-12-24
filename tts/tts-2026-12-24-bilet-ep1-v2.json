@@ -1,0 +1,192 @@
+{
+ "id": "tts-2026-12-24-bilet-ep1-v2",
+ "gap": 0.22,
+ "lines": [
+  {
+   "text": "Миллиард рублей... И это всё моё?!",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+12%",
+   "pitch": "+6Hz"
+  },
+  {
+   "text": "Час назад я был обычным курьером.",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+12%",
+   "pitch": "+6Hz"
+  },
+  {
+   "text": "Петров! Опять опоздал на две минуты!",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+6%",
+   "pitch": "-14Hz"
+  },
+  {
+   "text": "Там пробка была, Виктор Палыч...",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+12%",
+   "pitch": "+6Hz"
+  },
+  {
+   "text": "Минус пять тысяч из зарплаты!",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+6%",
+   "pitch": "-14Hz"
+  },
+  {
+   "text": "У меня зарплата пятнадцать...",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+12%",
+   "pitch": "+6Hz"
+  },
+  {
+   "text": "Была пятнадцать. Стала десять. Свободен!",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+6%",
+   "pitch": "-14Hz"
+  },
+  {
+   "text": "Петя? Ты всё ещё курьер?",
+   "voice": "ru-RU-SvetlanaNeural",
+   "rate": "+10%",
+   "pitch": "+6Hz"
+  },
+  {
+   "text": "Алина... Привет.",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+12%",
+   "pitch": "+6Hz"
+  },
+  {
+   "text": "Зай, это тот самый? Который на самокате?",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+4%",
+   "pitch": "-4Hz"
+  },
+  {
+   "text": "Ага. Он мне на день рождения подарил шарик. Один.",
+   "voice": "ru-RU-SvetlanaNeural",
+   "rate": "+10%",
+   "pitch": "+6Hz"
+  },
+  {
+   "text": "Держи, братан. На новый шарик.",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+4%",
+   "pitch": "-4Hz"
+  },
+  {
+   "text": "Да я... когда-нибудь...",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+12%",
+   "pitch": "+6Hz"
+  },
+  {
+   "text": "Когда-нибудь — это никогда, Петя.",
+   "voice": "ru-RU-SvetlanaNeural",
+   "rate": "+10%",
+   "pitch": "+6Hz"
+  },
+  {
+   "text": "Петров! За квартиру когда заплатишь?",
+   "voice": "ru-RU-SvetlanaNeural",
+   "rate": "+2%",
+   "pitch": "-12Hz"
+  },
+  {
+   "text": "Тётя Люба, в пятницу, честно!",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+12%",
+   "pitch": "+6Hz"
+  },
+  {
+   "text": "Три месяца уже пятница! Не заплатишь до завтра — вещи на лестницу!",
+   "voice": "ru-RU-SvetlanaNeural",
+   "rate": "+2%",
+   "pitch": "-12Hz"
+  },
+  {
+   "text": "Ладно. Последний билет. Проверю — и спать.",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+12%",
+   "pitch": "+6Hz"
+  },
+  {
+   "text": "Срочная новость! Джекпот в миллиард рублей сорвал один человек!",
+   "voice": "ru-RU-SvetlanaNeural",
+   "rate": "+14%",
+   "pitch": "+0Hz"
+  },
+  {
+   "text": "Билет куплен в киоске на улице Ленина.",
+   "voice": "ru-RU-SvetlanaNeural",
+   "rate": "+14%",
+   "pitch": "+0Hz"
+  },
+  {
+   "text": "На Ленина?! Это же мой киоск!",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+12%",
+   "pitch": "+6Hz"
+  },
+  {
+   "text": "Выигрышные числа: семь, четырнадцать, двадцать один.",
+   "voice": "ru-RU-SvetlanaNeural",
+   "rate": "+14%",
+   "pitch": "+0Hz"
+  },
+  {
+   "text": "Семь... четырнадцать... двадцать один... Всё совпало!",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+12%",
+   "pitch": "+6Hz"
+  },
+  {
+   "text": "Я миллиардер! Я МИЛЛИАРДЕР!",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+12%",
+   "pitch": "+6Hz"
+  },
+  {
+   "text": "Петров, не ори! Люди спят!",
+   "voice": "ru-RU-SvetlanaNeural",
+   "rate": "+2%",
+   "pitch": "-12Hz"
+  },
+  {
+   "text": "Тётя Люба! Я вам квартиру куплю! Две!",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+12%",
+   "pitch": "+6Hz"
+  },
+  {
+   "text": "Так... где билет? В куртке... В кармане...",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+12%",
+   "pitch": "+6Hz"
+  },
+  {
+   "text": "Куртка... Я же отдал её Алине. Ещё в прошлом году.",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+12%",
+   "pitch": "+6Hz"
+  },
+  {
+   "text": "Стас, смотри. Какая-то бумажка в старой куртке Пети.",
+   "voice": "ru-RU-SvetlanaNeural",
+   "rate": "+10%",
+   "pitch": "+6Hz"
+  },
+  {
+   "text": "Выкинь. Что у этого нищего может быть ценного?",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+4%",
+   "pitch": "-4Hz"
+  },
+  {
+   "text": "Выкинет или нет? Пиши в комментах!",
+   "voice": "ru-RU-DmitryNeural",
+   "rate": "+12%",
+   "pitch": "+6Hz"
+  }
+ ]
+}
