@@ -1,0 +1,33 @@
+name: phone-build
+on:
+  workflow_dispatch:
+    inputs:
+      eps:
+        default: '["1","2","3","4","5"]'
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        ep: ${{ fromJSON(inputs.eps) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig > /dev/null
+          pip install -q cairocffi opencv-python-headless numpy scipy
+          mkdir -p ~/.fonts && for w in Bold ExtraBold Regular; do curl -sL -o ~/.fonts/Montserrat-$w.ttf "https://github.com/JulietaUla/Montserrat/raw/master/fonts/ttf/Montserrat-$w.ttf"; done && fc-cache -f > /dev/null && fc-list | grep -i montserrat | head -2
+      - name: build
+        run: |
+          mkdir -p work && cd work && tar xJf ../phone/bundle.tar.xz
+          bash cloud_build2.sh ${{ matrix.ep }}
+      - name: release
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release view phone-s1 > /dev/null 2>&1 || gh release create phone-s1 -t phone-s1 -n "Телефон миллиардера" || true
+          gh release upload phone-s1 work/phone_ep${{ matrix.ep }}.mp4 --clobber
