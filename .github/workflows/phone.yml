@@ -25,6 +25,7 @@ jobs:
       - name: build
         run: |
           mkdir -p work && cd work && tar xJf ../phone/bundle.tar.xz
+          sed -i "s/+ FX\[l\['role'\]\]/+ FX.get(l['role'], FX['C'])/" assemble.py && grep -c "FX.get" assemble.py
           bash cloud_build2.sh ${{ matrix.ep }}
       - name: release
         env: { GH_TOKEN: '${{ github.token }}' }
