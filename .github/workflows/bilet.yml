@@ -1,0 +1,33 @@
+name: bilet-build
+on:
+  workflow_dispatch:
+    inputs:
+      eps:
+        default: '["1","2","3","4","5"]'
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        ep: ${{ fromJSON(inputs.eps) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig > /dev/null
+          pip install -q cairocffi opencv-python-headless numpy scipy
+          mkdir -p ~/.fonts && curl -sL -o ~/.fonts/Montserrat.ttf "https://github.com/google/fonts/raw/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf" && fc-cache -f > /dev/null && fc-list | grep -i montserrat | head -2
+      - name: build
+        run: |
+          mkdir -p work && cd work && tar xJf ../bilet/bundle.tar.xz
+          bash cloud_build.sh ${{ matrix.ep }}
+      - name: release
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release view bilet-s1 > /dev/null 2>&1 || gh release create bilet-s1 -t bilet-s1 -n "Билет на миллиард" || true
+          gh release upload bilet-s1 work/bilet_ep${{ matrix.ep }}.mp4 --clobber
