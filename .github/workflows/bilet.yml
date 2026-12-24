@@ -25,6 +25,7 @@ jobs:
       - name: build
         run: |
           mkdir -p work && cd work && tar xJf ../bilet/bundle.tar.xz
+          python3 ../bilet/merge.py ${{ matrix.ep }} || true
           bash cloud_build.sh ${{ matrix.ep }}
       - name: release
         env: { GH_TOKEN: '${{ github.token }}' }
