@@ -6,7 +6,7 @@ curl -sfL -o ~/.fonts/FiraSans-Black.ttf https://github.com/google/fonts/raw/mai
 fc-cache -f >/dev/null
 TTS=$(python -c "import json;print(json.load(open('$J/job.json'))['tts'])"); ROLES=$(python -c "import json;print(json.load(open('$J/job.json'))['roles'])"); EPM=$(python -c "import json;print(json.load(open('$J/job.json'))['ep'])")
 B=https://github.com/Bobur47/channel-assets/releases/download
-curl -sfL -o v.mp3 $B/$TTS/$TTS.mp3; curl -sfL -o v.words.json $B/$TTS/$TTS.words.json
+if [ -f $J/v.mp3 ]; then cp $J/v.mp3 v.mp3; cp $J/v.words.json v.words.json; else curl -sfL -o v.mp3 $B/$TTS/$TTS.mp3; curl -sfL -o v.words.json $B/$TTS/$TTS.words.json; fi
 export PYTHONPATH=$PWD/$J:$PWD
 python prep2.py $ROLES v.mp3 v.words.json ep
 python audio_toon.py tim_ep.json $EPM bed.wav
