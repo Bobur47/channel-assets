@@ -8,11 +8,11 @@ FX = {'N': (1.12, "atempo=1.12,highpass=f=60,equalizer=f=180:t=q:w=1:g=2,acompre
 os.makedirs('vl_' + P, exist_ok=True); durs = []
 for i, r in enumerate(R):
     a = st[i]; b = (st[i + 1] if i + 1 < len(st) else tot) - G
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', str(a), '-t', str(b - a), '-i', MP3, '-af', FX[r][1], '-ar', '44100', '-ac', '1', f'vl_{P}/{i}.wav'], check=True)
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', str(a), '-t', str(b - a), '-i', MP3, '-af', FX[r][1] + ',areverse,silenceremove=start_periods=1:start_silence=0.06:start_threshold=-42dB,areverse', '-ar', '44100', '-ac', '1', f'vl_{P}/{i}.wav'], check=True)
     with wave.open(f'vl_{P}/{i}.wav') as w: durs.append(w.getnframes() / w.getframerate())
 t = 0.25; starts = []
 for i in range(len(R)):
-    starts.append(round(t, 3)); t += durs[i] + (0.26 if i + 1 < len(R) and R[i + 1] != R[i] else 0.16)
+    starts.append(round(t, 3)); t += durs[i] + (0.22 if i + 1 < len(R) and R[i + 1] != R[i] else 0.12)
 total = t; words = []
 for w in d['words']:
     i = w['line']; k = FX[R[i]][0]; s0 = w['s'] - st[i]
