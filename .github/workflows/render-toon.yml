@@ -1,0 +1,27 @@
+name: render-toon
+on:
+  push:
+    paths: ['toon/trigger.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig > /dev/null
+      - run: pip install -q numpy cairocffi pillow
+      - name: build
+        working-directory: toon
+        run: bash build_toon.sh
+      - name: release
+        env: {GH_TOKEN: '${{ github.token }}'}
+        working-directory: toon
+        run: |
+          ID=$(tr -d ' \n' < trigger.txt)
+          gh release delete $ID -y --cleanup-tag || true
+          gh release create $ID out/$ID.mp4 out/sheet.jpg --title "$ID" --notes "toon build"
