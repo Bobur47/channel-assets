@@ -100,7 +100,7 @@ def draw(c, name, a, lt, d, t, ep):
         text(c, 'В ДРУГИЕ КОМАНДЫ', W / 2, 700, 60, WHITE, outline=12, a=cl((lt - 0.5) * 3))
     elif name in ('boss', 'boss6'):
         paint_bg(c, 'boss', 1.08); bust(c, BOSS, 'smug', t, sp('D'))
-        pill(c, 'ОСТАЛИСЬ 40', W / 2, 420, 70, lt if name == 'boss' else 1, WHITE, OUTL, 0.03)
+        pill(c, 'ОСТАЛИСЬ 40', W / 2, 330, 70, lt if name == 'boss' else 1, WHITE, OUTL, 0.03)
         if name == 'boss6':
             c.save(); c.translate(W / 2, 1040); k = ebk(cl(lt * 2.5)); c.scale(k, k)
             rr(c, -330, -110, 660, 220, 26); fs(c, YEL, 10)
@@ -113,20 +113,20 @@ def draw(c, name, a, lt, d, t, ep):
         paint_bg(c, 'office', 1.05)
         p = [cl((t - word_t(ep, 8, 5)) / 0.3), cl((t - word_t(ep, 8, 5) - 0.25) / 0.3), cl((t - word_t(ep, 8, 6)) / 0.3)]
         p = [max(x, 0.001 if lt > 0 else 0) for x in p]
-        board(c, W / 2, 760, 940, ['ИДЕЯ 1\nMMO', 'ИДЕЯ 2\nMMO', 'ИДЕЯ 3\nШУТЕР\nС ГЕРОЯМИ'], p, 2, cl((t - word_t(ep, 8, 7)) / 0.6))
+        board(c, W / 2, 760, 940, ['ИДЕЯ 1\nMMO', 'ИДЕЯ 2\nMMO', 'ИДЕЯ 3\nШУТЕР\nС ГЕРОЯМИ'], p, 2, cl((t - word_t(ep, 8, 8)) / 0.6))
         pill(c, '6 НЕДЕЛЬ → 3 ИДЕИ'.replace('→', '='), W / 2, 330, 60, lt, YEL, OUTL)
-        toon(c, 250, 1760, 0.78, DEV, 'happy' if t > word_t(ep, 8, 7) else 'worry', t, arms=(0.4, -2.4))
+        toon(c, 250, 1760, 0.78, DEV, 'happy' if t > word_t(ep, 8, 8) else 'worry', t, arms=(0.4, -2.4))
         toon(c, 820, 1780, 0.74, GIRL, 'happy', t + 2, flip=-1)
     elif name == 'tv_goty':
         paint_bg(c, 'home')
         tv(c, W / 2, 900, 880, t, photo_trophy, 'OVERWATCH', 'ИГРА', 'ГОДА 2016', 'НОВОСТИ', 'ИЗ ОБЛОМКОВ TITAN — ХИТ', 'ВЫШЕЛ OVERWATCH  •  ИГРА ГОДА  •  ', red_lower=False)
     elif name == 'win':
         paint_bg(c, 'stage')
-        trophy(c, W / 2, 1100, 1.25, t)
+        trophy(c, W / 2, 1240, 1.2, t)
         for i, (x, st) in enumerate([(200, DEV), (420, GIRL), (680, DEV2), (890, DEV3)]):
             toon(c, x, 1800 + (i % 2) * 30, 0.62, st, 'happy', t + i, arms=(2.6, -2.6))
         mascot(c, 540, 1880, 0.7, t)
-        pill(c, 'ИГРА ГОДА', W / 2, 520, 100, lt, YEL, OUTL, -0.03)
+        pill(c, 'ИГРА ГОДА', W / 2, 360, 100, lt, YEL, OUTL, -0.03)
     elif name == 'poll':
         def o1(c):
             toon(c, 0, 330, 0.5, DEV, 'sad', t)
