@@ -102,7 +102,7 @@ def draw(c, name, a, lt, d, t, ep):
         paint_bg(c, 'boss', 1.08); bust(c, BOSS, 'smug', t, sp('D'))
         pill(c, 'ОСТАЛИСЬ 40', W / 2, 330, 70, lt if name == 'boss' else 1, WHITE, OUTL, 0.03)
         if name == 'boss6':
-            c.save(); c.translate(W / 2, 1040); k = ebk(cl(lt * 2.5)); c.scale(k, k)
+            c.save(); c.translate(W / 2, 1150); k = ebk(cl(lt * 2.5)) * 0.85; c.scale(k, k)
             rr(c, -330, -110, 660, 220, 26); fs(c, YEL, 10)
             text(c, '6 НЕДЕЛЬ', 0, 0, 130, OUTL, outline=0); c.restore()
     elif name == 'hero_worry':
