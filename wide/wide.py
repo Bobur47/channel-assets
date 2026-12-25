@@ -499,7 +499,7 @@ def draw(c, name, a, lt, d, t, ep):
             rr(c, -170, -200, 340, 400, 30); fs(c, WHITE, 10)
             icon(c, ic); text(c, lab, 0, 130, 50, OUTL, outline=0)
             if a.get('keep'): stampbox(c, 'ОСТАЁТСЯ', 0, 0, 44, 1.0, col=GREEN, rot=-0.15)
-            elif a.get('cross'): stampbox(c, 'НЕ ГЛАВНОЕ', 0, 0, 40, cl((lt - 1.2 - i * 0.3) / 0.3), rot=-0.15)
+            elif a.get('cross'): stampbox(c, 'НЕ ГЛАВНОЕ', 0, 0, 28, cl((lt - 1.2 - i * 0.3) / 0.3), rot=-0.15)
             elif not a.get('all'):
                 c.move_to(-120, -150); c.line_to(120, 150); c.move_to(120, -150); c.line_to(-120, 150); c.set_source_rgba(*RED, 0.9); c.set_line_width(22); c.stroke()
             else: stampbox(c, 'САМ', 0, 0, 60, 1.0, col=GREEN, rot=-0.15)
