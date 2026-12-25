@@ -78,8 +78,8 @@ def draw(c, name, a, lt, d, t, ep):
     sp = lambda role: ep.speaking(t, role)
     if name == 'tv_news':
         paint_bg(c, 'home')
-        tv(c, W / 2, 900, 880, t, photo_proto, 'РЕЗИДЕНТ ИВИЛ 4', 'ОТМЕНЁН', 'ПРОТОТИП', 'СРОЧНО',
-           'СИКВЕЛ ХОРРОРА ПРОВАЛИЛСЯ', 'ПРОТОТИП НЕ ПОХОЖ НА ХОРРОР  •  ВМЕСТО НЕГО — НОВАЯ ИГРА  •  ')
+        tv(c, W / 2, 900, 880, t, photo_proto, 'РЕЗИДЕНТ ИВИЛ 4', 'ПРОВАЛ', 'ПРОТОТИПА', 'СРОЧНО',
+           'ПРОТОТИП ХОРРОРА ЗАБРАКОВАН', 'ПРОТОТИП НЕ ПОХОЖ НА ХОРРОР  •  ВМЕСТО НЕГО — НОВАЯ ИГРА  •  ')
     elif name == 'hero_shock':
         paint_bg(c, 'home', 1.1); bust(c, DEV, 'shock', t, sp('M'), arms=(0.5, -2.6))
     elif name == 'card':
