@@ -5,7 +5,7 @@ mkdir -p ~/.fonts out st
 curl -sfL -o ~/.fonts/FiraSans-Black.ttf https://github.com/google/fonts/raw/main/ofl/firasans/FiraSans-Black.ttf
 fc-cache -f >/dev/null
 [ -f $ID/script.py ] && cp $ID/script.py script.py || true
-mkdir -p vin && tar xzf $ID/voice.tgz -C vin
+mkdir -p vin && for f in $ID/voice*.tgz; do tar xzf $f -C vin; done
 VD=$(dirname $(ls vin/*/000.mp3* vin/000.mp3* 2>/dev/null | head -1))
 python prep_wide.py $VD
 python audio_wide.py tim.json bed.wav
