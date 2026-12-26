@@ -1,0 +1,69 @@
+name: ink-render
+on:
+  workflow_dispatch:
+    inputs:
+      comp: { default: 'Nash1Sub' }
+      frames: { default: '2160' }
+      sub: { default: '4' }
+      idx: { default: '[0,1,2,3,4,5,6,7,8,9,10,11]' }
+      seconds: { default: '18' }
+      audio: { default: 'nash1' }
+      out: { default: 'nash3d_1' }
+permissions:
+  contents: write
+jobs:
+  render:
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: ${{ fromJSON(inputs.idx) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ink, sparse-checkout-cone-mode: true }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: setup
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          mkdir -p work && cd work && tar xJf ../ink/src.tar.xz
+          npm ci --no-audit --no-fund > /dev/null
+          mkdir -p public/fonts && curl -sL -o public/fonts/Montserrat.ttf "https://github.com/JulietaUla/Montserrat/raw/master/fonts/ttf/Montserrat-ExtraBold.ttf"
+      - name: render chunk
+        run: |
+          cd work
+          N=${{ inputs.frames }}; C=$(echo '${{ inputs.idx }}' | python3 -c "import json,sys;print(len(json.load(sys.stdin)))"); S=${{ inputs.sub }}
+          PER=$(( (N / S + C - 1) / C * S )); A=$(( ${{ matrix.idx }} * PER )); B=$(( A + PER - 1 )); [ $B -ge $N ] && B=$((N-1))
+          echo "frames $A-$B"
+          npx remotion render src/index.ts ${{ inputs.comp }} raw.mp4 --frames=$A-$B --gl=angle --concurrency=1 --timeout=240000 --codec=h264 --crf=14 --pixel-format=yuv420p --muted
+          if [ "$S" -gt 1 ]; then
+            ffmpeg -loglevel error -y -i raw.mp4 -vf "tmix=frames=$S,select='eq(mod(n\,$S)\,$((S-1)))',setpts=N/30/TB" -r 30 -c:v libx264 -crf 16 -pix_fmt yuv420p chunk.mp4
+          else mv raw.mp4 chunk.mp4; fi
+          printf -v NAME 'chunk_%03d.mp4' ${{ matrix.idx }}; mv chunk.mp4 ../$NAME
+      - uses: actions/upload-artifact@v4
+        with: { name: 'chunk-${{ matrix.idx }}', path: 'chunk_*.mp4' }
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            ink
+            music
+      - uses: actions/download-artifact@v4
+        with: { path: chunks, merge-multiple: true }
+      - name: mix
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q numpy scipy
+          mkdir -p work && cd work && tar xJf ../ink/src.tar.xz audio
+          python3 audio/${{ inputs.audio }}_sfx.py
+          ls ../chunks/chunk_*.mp4 | sort | sed "s/^/file '/; s/$/'/" > list.txt
+          ffmpeg -loglevel error -y -f concat -safe 0 -i list.txt -c copy pic.mp4
+          T=${{ inputs.seconds }}
+          ffmpeg -loglevel error -y -i pic.mp4 -stream_loop -1 -i ../music/cachalot.opus -i sfx.wav -filter_complex "[1:a]volume=0.5,afade=t=out:st=$((T-1)):d=1[m];[2:a]volume=0.75[s];[m][s]amix=inputs=2:normalize=0:duration=longest,atrim=0:$T,loudnorm=I=-14:TP=-1.5:LRA=11[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -movflags +faststart -t $T ${{ inputs.out }}.mp4
+          gh release view ink-renders -R ${{ github.repository }} > /dev/null 2>&1 || gh release create ink-renders -R ${{ github.repository }} -t ink-renders -n "3D renders" || true
+          gh release upload ink-renders ${{ inputs.out }}.mp4 -R ${{ github.repository }} --clobber
