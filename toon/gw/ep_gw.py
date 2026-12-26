@@ -188,11 +188,11 @@ def draw(c, name, a, lt, d, t, ep):
     elif name == 'week':
         paint_bg(c, 'boss')
         day = min(7, 1 + int(lt * 7 / max(d * 0.6, 0.3)))
-        rr(c, W / 2 - 300, 420, 600, 640, 30); fs(c, WHITE, 12)
-        c.rectangle(W / 2 - 300, 420, 600, 150); c.set_source_rgb(*RED); c.fill()
-        text(c, 'ДЕНЬ', W / 2, 495, 70, WHITE, outline=0)
-        text(c, str(day), W / 2, 800, 300, OUTL, outline=0)
-        if day >= 7: stampbox(c, 'ОДОБРЕНО', W / 2, 1300, 120, (lt - d * 0.6) / 0.4, GREEN, -0.12)
+        rr(c, W / 2 - 300, 340, 600, 640, 30); fs(c, WHITE, 12)
+        c.rectangle(W / 2 - 300, 340, 600, 150); c.set_source_rgb(*RED); c.fill()
+        text(c, 'ДЕНЬ', W / 2, 415, 70, WHITE, outline=0)
+        text(c, str(day), W / 2, 720, 300, OUTL, outline=0)
+        if day >= 7: stampbox(c, 'ОДОБРЕНО', W / 2, 1150, 120, (lt - d * 0.6) / 0.4, GREEN, -0.12)
     elif name == 'tv_hit':
         paint_bg(c, 'home')
         tv(c, W / 2, 900, 880, t, photo_dev, 'ГЕЙМ ЭНД ВОТЧ', '1980', 'ГОД', 'НОВИНКА', 'ИГРА + ЧАСЫ В КАРМАНЕ',
