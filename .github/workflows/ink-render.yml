@@ -36,7 +36,7 @@ jobs:
           N=${{ inputs.frames }}; C=$(echo '${{ inputs.idx }}' | python3 -c "import json,sys;print(len(json.load(sys.stdin)))"); S=${{ inputs.sub }}
           PER=$(( (N / S + C - 1) / C * S )); A=$(( ${{ matrix.idx }} * PER )); B=$(( A + PER - 1 )); [ $B -ge $N ] && B=$((N-1))
           echo "frames $A-$B"
-          npx remotion render src/index.ts ${{ inputs.comp }} raw.mp4 --frames=$A-$B --gl=angle --concurrency=1 --timeout=240000 --codec=h264 --crf=14 --pixel-format=yuv420p --muted
+          npx remotion render src/index.ts ${{ inputs.comp }} raw.mp4 --frames=$A-$B --gl=angle --browser-executable=$(which google-chrome || which google-chrome-stable) --concurrency=1 --timeout=240000 --codec=h264 --crf=14 --pixel-format=yuv420p --muted
           if [ "$S" -gt 1 ]; then
             ffmpeg -loglevel error -y -i raw.mp4 -vf "tmix=frames=$S,select='eq(mod(n\,$S)\,$((S-1)))',setpts=N/30/TB" -r 30 -c:v libx264 -crf 16 -pix_fmt yuv420p chunk.mp4
           else mv raw.mp4 chunk.mp4; fi
