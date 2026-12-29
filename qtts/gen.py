@@ -18,9 +18,15 @@ for i in idx:
     subprocess.run(['ffmpeg','-v','error','-y','-i',f'out/{i}.wav','-b:a','160k',f'out/{i}.mp3'],check=True); os.remove(f'out/{i}.wav')
     print('done',i,flush=True)
 sf.write('out/ref_%s.wav'%role,*sf.read('ref.wav')[::-1][::-1]) if False else subprocess.run(['ffmpeg','-v','error','-y','-i','ref.wav',f'out/ref_{role}.mp3'])
-from faster_whisper import WhisperModel
-wm=WhisperModel('small',device='cpu',compute_type='int8'); W={}
-for i in idx:
-    segs,_=wm.transcribe(f'out/{i}.mp3',language='ru',word_timestamps=True)
-    W[str(i)]=[[x.start,x.end,x.word.strip()] for s in segs for x in s.words]
+W={}
+try:
+    from faster_whisper import WhisperModel
+    wm=WhisperModel('small',device='cpu',compute_type='int8')
+    for i in idx:
+        subprocess.run(['ffmpeg','-v','error','-y','-i',f'out/{i}.mp3','-ar','16000','-ac','1','/tmp/a.wav'],check=True)
+        a,_=sf.read('/tmp/a.wav',dtype='float32')
+        segs,_=wm.transcribe(a,language='ru',word_timestamps=True)
+        W[str(i)]=[[x.start,x.end,x.word.strip()] for s in segs for x in s.words]
+except Exception as e: print('whisper fail',e)
+for i in idx: W.setdefault(str(i),[])
 json.dump(W,open('out/words_%s.json'%role,'w'),ensure_ascii=False)
