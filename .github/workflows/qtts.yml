@@ -1,0 +1,51 @@
+name: qtts
+on:
+  push:
+    paths: ['qtts/job.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [ZR, BV, RA, IN]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -U qwen-tts faster-whisper soundfile
+          sudo apt-get install -y ffmpeg sox >/dev/null
+      - run: python qtts/gen.py ${{ matrix.role }}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'v-${{ matrix.role }}', path: out/}
+  collect:
+    needs: gen
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: arts}
+      - run: |
+          python - <<'EOF'
+          import json,glob,os,shutil,tarfile
+          J=json.load(open('qtts/job.json')); W={}
+          os.makedirs('v',exist_ok=True)
+          for f in glob.glob('arts/*/*'):
+              if f.endswith('words.json'): W.update(json.load(open(f)))
+              else: shutil.copy(f,'v/')
+          json.dump(W,open('v/words.json','w'),ensure_ascii=False)
+          os.makedirs('tmp',exist_ok=True)
+          with tarfile.open(f"tmp/{J['id']}_voice_q1.tgz",'w:gz') as tf:
+              for fn in os.listdir('v'): tf.add('v/'+fn,arcname=fn)
+          print(sorted(W.keys(),key=int))
+          EOF
+          git config user.name bot; git config user.email bot@x
+          git pull --rebase || true
+          git add tmp/*_voice_q1.tgz; git commit -m qtts || true; git push
