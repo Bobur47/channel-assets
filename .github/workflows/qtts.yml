@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        role: [ZR, BV, RA, IN]
+        role: [TI, AZ, BK, DN, LL]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -42,7 +42,7 @@ jobs:
           J=json.load(open('qtts/job.json')); W={}
           os.makedirs('v',exist_ok=True)
           for f in glob.glob('arts/*/*'):
-              if f.endswith('words.json'): W.update(json.load(open(f)))
+              if os.path.basename(f).startswith('words'): W.update(json.load(open(f)))
               else: shutil.copy(f,'v/')
           json.dump(W,open('v/words.json','w'),ensure_ascii=False)
           os.makedirs('tmp',exist_ok=True)
