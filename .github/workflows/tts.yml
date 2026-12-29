@@ -1,30 +1,18 @@
-name: tts-voice
+name: tts
 on:
   push:
-    paths: ['tts/*.json']
+    paths: ['tts/job.json']
   workflow_dispatch:
-    inputs:
-      job: {description: 'path to tts json', required: true}
 permissions:
   contents: write
 jobs:
   tts:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with: {fetch-depth: 2}
-      - uses: actions/setup-python@v5
-        with: {python-version: '3.12'}
-      - run: pip install -q edge-tts imageio-ffmpeg
-      - name: voice
-        env: {GH_TOKEN: '${{ github.token }}'}
-        run: |
-          if [ -n "${{ github.event.inputs.job }}" ]; then FILES="${{ github.event.inputs.job }}"; else FILES=$(git diff --name-only HEAD~1 HEAD -- 'tts/*.json'); fi
-          for f in $FILES; do
-            [ -f "$f" ] || continue
-            id=$(python -c "import json;print(json.load(open('$f'))['id'])")
-            python kit/tts.py "$f"
-            gh release delete "$id" -y --cleanup-tag || true
-            gh release create "$id" out/$id.mp3 out/$id.words.json --title "$id" --notes "tts"
-          done
+      - run: pip install edge-tts
+      - run: python tts/gen.py
+      - run: |
+          git config user.name bot; git config user.email bot@x
+          git pull --rebase || true
+          git add tmp/*_voice_v1.tgz; git commit -m tts || true; git push
