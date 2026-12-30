@@ -9,6 +9,10 @@ jobs:
   gen:
     runs-on: ubuntu-latest
     timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,8 +23,8 @@ jobs:
           pip uninstall -y torchcodec || true
           pip install --force-reinstall --no-deps torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           python -c "import torch,torchaudio;print(torch.__version__,torchaudio.__version__)"
-      - run: python es/gen.py
+      - run: python es/gen.py ${{ matrix.k }} 4
       - run: |
           git config user.name bot; git config user.email bot@x
-          git pull --rebase || true
-          git add tmp/*_voice_e1.tgz; git commit -m espeech || true; git push
+          git add tmp/*_part*.tgz; git commit -m espeech || true
+          for n in 1 2 3 4 5; do git pull --rebase && git push && break; sleep $((RANDOM%10+3)); done
