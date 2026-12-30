@@ -8,15 +8,15 @@ def load16(p):
     subprocess.run(['ffmpeg','-v','error','-y','-i',p,'-ar','16000','-ac','1','/tmp/a.wav'],check=True)
     return sf.read('/tmp/a.wav',dtype='float32')[0]
 # ---- pick reference voices from Apache-2.0 dataset
-files=[f for f in list_repo_files('ESpeech/ESpeech-webinars2',repo_type='dataset') if f.endswith('.tar')]
-print('shards',len(files))
-cands=[]
-for sh in files[:J.get('shards',3)]:
-    p=hf_hub_download('ESpeech/ESpeech-webinars2',sh,repo_type='dataset')
-    with tarfile.open(p) as tf:
-        for m in tf.getmembers():
-            if not m.name.endswith('.mp3'): continue
-            b=tf.extractfile(m).read(); fn=f'/tmp/c_{len(cands)}.mp3'; open(fn,'wb').write(b)
+import requests
+cands=[]; seen=0
+resp=requests.get('https://huggingface.co/datasets/ESpeech/ESpeech-webinars2/resolve/main/webinars_stripped_archive.tar.aa',stream=True,timeout=120)
+with tarfile.open(fileobj=resp.raw,mode='r|') as tf:
+        for m in tf:
+            if not m.isfile() or not m.name.lower().endswith(('.mp3','.wav','.flac','.ogg','.opus')): continue
+            seen+=1
+            if seen%3: continue
+            b=tf.extractfile(m).read(); fn=f'/tmp/c_{len(cands)}'+os.path.splitext(m.name)[1]; open(fn,'wb').write(b)
             try: a=load16(fn)
             except Exception: continue
             d=len(a)/16000
@@ -26,7 +26,6 @@ for sh in files[:J.get('shards',3)]:
             if len(f0)<50: continue
             cands.append(dict(fn=fn,d=d,f0=float(np.median(f0)),f0sd=float(np.std(f0)),rms=float(np.sqrt((a**2).mean()))))
             if len(cands)>=J.get('ncand',500): break
-    if len(cands)>=J.get('ncand',500): break
 print('cands',len(cands))
 def asr(fn):
     segs,info=wm.transcribe(load16(fn),language='ru',beam_size=5)
