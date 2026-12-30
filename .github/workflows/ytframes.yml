@@ -1,0 +1,23 @@
+name: ytframes
+on:
+  workflow_dispatch:
+    inputs:
+      vid: {required: true}
+permissions:
+  contents: write
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get install -y ffmpeg >/dev/null
+          pip install -U yt-dlp
+          V=${{ inputs.vid }}
+          yt-dlp -f "bv*[height<=480]+ba/b[height<=480]" -o v.mp4 --merge-output-format mp4 "https://www.youtube.com/watch?v=$V" || yt-dlp --extractor-args "youtube:player_client=tv,web_safari" -f "b[height<=480]/b" -o v.mp4 "https://www.youtube.com/watch?v=$V"
+          mkdir -p tmp/yt_$V
+          ffmpeg -v error -i v.mp4 -vf "fps=1/4,scale=320:-1,tile=5x4" tmp/yt_$V/sheet_%02d.jpg
+          ls tmp/yt_$V
+          git config user.name bot && git config user.email bot@x
+          git add tmp/yt_$V && git commit -m "frames $V"
+          for n in 1 2 3 4 5; do git pull --rebase && git push && break; sleep 7; done
