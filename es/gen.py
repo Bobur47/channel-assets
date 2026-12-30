@@ -1,0 +1,78 @@
+import json, os, io, tarfile, subprocess, numpy as np, soundfile as sf, librosa, torch
+from huggingface_hub import list_repo_files, hf_hub_download
+torch.set_num_threads(os.cpu_count())
+J=json.load(open('es/job.json')); os.makedirs('out',exist_ok=True)
+from faster_whisper import WhisperModel
+wm=WhisperModel('small',device='cpu',compute_type='int8')
+def load16(p):
+    subprocess.run(['ffmpeg','-v','error','-y','-i',p,'-ar','16000','-ac','1','/tmp/a.wav'],check=True)
+    return sf.read('/tmp/a.wav',dtype='float32')[0]
+# ---- pick reference voices from Apache-2.0 dataset
+files=[f for f in list_repo_files('ESpeech/ESpeech-webinars2',repo_type='dataset') if f.endswith('.tar')]
+print('shards',len(files))
+cands=[]
+for sh in files[:J.get('shards',3)]:
+    p=hf_hub_download('ESpeech/ESpeech-webinars2',sh,repo_type='dataset')
+    with tarfile.open(p) as tf:
+        for m in tf.getmembers():
+            if not m.name.endswith('.mp3'): continue
+            b=tf.extractfile(m).read(); fn=f'/tmp/c_{len(cands)}.mp3'; open(fn,'wb').write(b)
+            try: a=load16(fn)
+            except Exception: continue
+            d=len(a)/16000
+            if not (5.5<=d<=11): continue
+            f0,vf,_=librosa.pyin(a,fmin=70,fmax=400,sr=16000,frame_length=1024)
+            f0=f0[~np.isnan(f0)]
+            if len(f0)<50: continue
+            cands.append(dict(fn=fn,d=d,f0=float(np.median(f0)),f0sd=float(np.std(f0)),rms=float(np.sqrt((a**2).mean()))))
+            if len(cands)>=J.get('ncand',500): break
+    if len(cands)>=J.get('ncand',500): break
+print('cands',len(cands))
+def asr(fn):
+    segs,info=wm.transcribe(load16(fn),language='ru',beam_size=5)
+    segs=list(segs); txt=' '.join(s.text.strip() for s in segs)
+    lp=np.mean([s.avg_logprob for s in segs]) if segs else -9; nsp=np.mean([s.no_speech_prob for s in segs]) if segs else 1
+    return txt,lp,nsp
+used=set(); refs={}
+for role,spec in J['chars'].items():
+    lo,hi=spec['f0']
+    pool=[c for c in cands if lo<=c['f0']<=hi and c['fn'] not in used and c['rms']>0.02]
+    pool.sort(key=lambda c:-c['f0sd'])  # more expressive first
+    best=None
+    for c in pool[:25]:
+        t,lp,nsp=asr(c['fn'])
+        sc=lp-nsp
+        if len(t)>25 and (best is None or sc>best[0]): best=(sc,c,t)
+    if best is None: raise SystemExit('no ref for '+role)
+    used.add(best[1]['fn']); refs[role]=(best[1]['fn'],best[2])
+    subprocess.run(['ffmpeg','-v','error','-y','-i',best[1]['fn'],f'out/ref_{role}.mp3'])
+    print(role,best[1]['f0'],best[0],best[2])
+# ---- TTS
+from ruaccent import RUAccent
+acc=RUAccent(); acc.load(omograph_model_size='turbo3.1',use_dictionary=True,tiny_mode=False)
+from f5_tts.infer.utils_infer import infer_process, load_model, load_vocoder, preprocess_ref_audio_text
+from f5_tts.model import DiT
+ck=hf_hub_download('ESpeech/ESpeech-TTS-1_SFT-256K','espeech_tts_256k.pt')
+vo=hf_hub_download('ESpeech/ESpeech-TTS-1_podcaster','vocab.txt')
+model=load_model(DiT,dict(dim=1024,depth=22,heads=16,ff_mult=2,text_dim=512,conv_layers=4),ck,vocab_file=vo)
+voc=load_vocoder()
+prep={}
+for role,(fn,t) in refs.items():
+    prep[role]=preprocess_ref_audio_text(fn, acc.process_all(t))
+W={}
+for i,(role,text) in enumerate(J['lines']):
+    ra,rt=prep[role]; sp=J['chars'][role].get('speed',1.0)
+    gt=text if '+' in text else acc.process_all(text)
+    wav,sr,_=infer_process(ra,rt,gt,model,voc,cross_fade_duration=0.15,nfe_step=J.get('nfe',32),speed=sp)
+    sf.write('/tmp/o.wav',wav,sr)
+    ps=J['chars'][role].get('pitch',0)
+    if ps: subprocess.run(['sox','/tmp/o.wav','/tmp/o2.wav','pitch',str(int(ps*100))],check=True); src='/tmp/o2.wav'
+    else: src='/tmp/o.wav'
+    subprocess.run(['ffmpeg','-v','error','-y','-i',src,'-af','silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse','-b:a','160k',f'out/{i}.mp3'],check=True)
+    segs,_=wm.transcribe(load16(f'out/{i}.mp3'),language='ru',word_timestamps=True)
+    W[str(i)]=[[x.start,x.end,x.word.strip()] for s in segs for x in s.words]
+    print(i,role,' '.join(w[2] for w in W[str(i)]),flush=True)
+json.dump(W,open('out/words.json','w'),ensure_ascii=False)
+os.makedirs('tmp',exist_ok=True)
+with tarfile.open(f"tmp/{J['id']}_voice_e1.tgz",'w:gz') as tf:
+    for f in os.listdir('out'): tf.add('out/'+f,arcname=f)
