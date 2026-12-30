@@ -1,0 +1,27 @@
+name: espeech
+on:
+  push:
+    paths: ['es/job.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: |
+          sudo apt-get install -y ffmpeg sox >/dev/null
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install f5-tts ruaccent faster-whisper librosa soundfile huggingface_hub
+          V=$(python -c "import importlib.metadata as m;print(m.version('torch').split('+')[0])")
+          A=$(python -c "import importlib.metadata as m;print(m.version('torchaudio').split('+')[0])")
+          pip install --force-reinstall --no-deps torch==$V torchaudio==$A --index-url https://download.pytorch.org/whl/cpu
+      - run: python es/gen.py
+      - run: |
+          git config user.name bot; git config user.email bot@x
+          git pull --rebase || true
+          git add tmp/*_voice_e1.tgz; git commit -m espeech || true; git push
