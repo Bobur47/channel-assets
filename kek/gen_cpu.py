@@ -16,5 +16,5 @@ for i, p in enumerate(job['prompts']):
     hero = i in job.get('hero', [])
     pipe.set_ip_adapter_scale(job.get('ip', 0.55) if hero else job.get('ip_style', 0.3))
     g = torch.Generator().manual_seed(200 + i)
-    im = pipe(prompt=job['style'] + ", " + p, negative_prompt=job.get('neg', ''), ip_adapter_image=ref, num_inference_steps=8, guidance_scale=1.5, width=768, height=1344, generator=g).images[0]
+    im = pipe(prompt=job['style'] + ", " + p, negative_prompt=job.get('neg', ''), ip_adapter_image=ref, num_inference_steps=8, guidance_scale=1.5, width=job.get('w',768), height=job.get('h',1344), generator=g).images[0]
     im.save(f'out/i{i:02d}.jpg', quality=90); print(i, 'ok', flush=True)
