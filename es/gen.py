@@ -1,7 +1,7 @@
 import json, os, io, tarfile, subprocess, numpy as np, soundfile as sf, librosa, torch
 from huggingface_hub import list_repo_files, hf_hub_download
 torch.set_num_threads(os.cpu_count())
-J=json.load(open('es/job.json')); os.makedirs('out',exist_ok=True)
+J=json.load(open('es/job.json')); import sys; SH=int(sys.argv[1]) if len(sys.argv)>1 else 0; NSH=int(sys.argv[2]) if len(sys.argv)>2 else 1; os.makedirs('out',exist_ok=True)
 from faster_whisper import WhisperModel
 wm=WhisperModel('small',device='cpu',compute_type='int8')
 def load16(p):
@@ -41,7 +41,12 @@ def asr(fn):
     return txt,lp,nsp
 used=set(); refs={}
 if REUSE:
-    for role,t in J['reftext'].items(): refs[role]=(f'out/ref_{role}.mp3',t)
+    for role,t in J['reftext'].items():
+        a=load16(f'out/ref_{role}.mp3'); segs,_=wm.transcribe(a,language='ru',word_timestamps=True)
+        ws=[w for s in segs for w in s.words]; mx=J.get('refmax',6.0)
+        keep=[w for w in ws if w.end<=mx] or ws
+        cut=keep[-1].end+0.15; sf.write(f'/tmp/r_{role}.wav',a[:int(cut*16000)],16000)
+        refs[role]=(f'/tmp/r_{role}.wav',''.join(w.word for w in keep).strip()); print('ref',role,cut,refs[role][1])
 for role,spec in ([] if REUSE else J['chars'].items()):
     lo,hi=spec['f0']
     pool=[c for c in cands if lo<=c['f0']<=hi and c['fn'] not in used and c['rms']>0.02]
@@ -71,6 +76,7 @@ W=json.load(open('out/words.json')) if REUSE else {}
 def norm(s): return re.sub(r'[^а-яё ]','',s.lower().replace('ё','е')).split()
 for i,(role,text) in enumerate(J['lines']):
     if REUSE and i not in J['redo']: continue
+    if i%NSH!=SH: continue
     ra,rt=prep[role]; sp=J['chars'][role].get('speed',1.0)
     gt=text if '+' in text else acc.process_all(text)
     best=None
@@ -92,7 +98,9 @@ for i,(role,text) in enumerate(J['lines']):
     segs,_=wm.transcribe(load16(f'out/{i}.mp3'),language='ru',word_timestamps=True)
     W[str(i)]=[[x.start,x.end,x.word.strip()] for s in segs for x in s.words]
     print(i,role,' '.join(w[2] for w in W[str(i)]),flush=True)
-json.dump(W,open('out/words.json','w'),ensure_ascii=False)
-os.makedirs('tmp',exist_ok=True)
-with tarfile.open(f"tmp/{J['id']}_voice_e1.tgz",'w:gz') as tf:
-    for f in os.listdir('out'): tf.add('out/'+f,arcname=f)
+os.makedirs('tmp',exist_ok=True); os.makedirs('part',exist_ok=True)
+mine=[str(i) for i in range(len(J['lines'])) if (not REUSE or i in J['redo']) and i%NSH==SH]
+json.dump({k:W[k] for k in mine},open(f'part/words_{SH}.json','w'),ensure_ascii=False)
+with tarfile.open(f"tmp/{J['id']}_part{SH}.tgz",'w:gz') as tf:
+    tf.add(f'part/words_{SH}.json',arcname=f'words_{SH}.json')
+    for k in mine: tf.add(f'out/{k}.mp3',arcname=f'{k}.mp3')
