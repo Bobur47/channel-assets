@@ -8,10 +8,17 @@ def load16(p):
     subprocess.run(['ffmpeg','-v','error','-y','-i',p,'-ar','16000','-ac','1','/tmp/a.wav'],check=True)
     return sf.read('/tmp/a.wav',dtype='float32')[0]
 # ---- pick reference voices from Apache-2.0 dataset
+import requests as _rq, difflib, re
+REUSE=J.get('reuse')
+if REUSE:
+    open('/tmp/prev.tgz','wb').write(_rq.get(f'https://raw.githubusercontent.com/Bobur47/channel-assets/main/tmp/{REUSE}',timeout=120).content)
+    with tarfile.open('/tmp/prev.tgz') as tf: tf.extractall('out')
+
 import requests
 cands=[]; seen=0
-resp=requests.get('https://huggingface.co/datasets/ESpeech/ESpeech-webinars2/resolve/main/webinars_stripped_archive.tar.aa',stream=True,timeout=120)
-with tarfile.open(fileobj=resp.raw,mode='r|') as tf:
+resp=None if REUSE else requests.get('https://huggingface.co/datasets/ESpeech/ESpeech-webinars2/resolve/main/webinars_stripped_archive.tar.aa',stream=True,timeout=120)
+if not REUSE:
+  with tarfile.open(fileobj=resp.raw,mode='r|') as tf:
         for m in tf:
             if not m.isfile() or not m.name.lower().endswith(('.mp3','.wav','.flac','.ogg','.opus')): continue
             seen+=1
@@ -33,7 +40,9 @@ def asr(fn):
     lp=np.mean([s.avg_logprob for s in segs]) if segs else -9; nsp=np.mean([s.no_speech_prob for s in segs]) if segs else 1
     return txt,lp,nsp
 used=set(); refs={}
-for role,spec in J['chars'].items():
+if REUSE:
+    for role,t in J['reftext'].items(): refs[role]=(f'out/ref_{role}.mp3',t)
+for role,spec in ([] if REUSE else J['chars'].items()):
     lo,hi=spec['f0']
     pool=[c for c in cands if lo<=c['f0']<=hi and c['fn'] not in used and c['rms']>0.02]
     pool.sort(key=lambda c:-c['f0sd'])  # more expressive first
@@ -58,16 +67,28 @@ voc=load_vocoder()
 prep={}
 for role,(fn,t) in refs.items():
     prep[role]=preprocess_ref_audio_text(fn, acc.process_all(t))
-W={}
+W=json.load(open('out/words.json')) if REUSE else {}
+def norm(s): return re.sub(r'[^а-яё ]','',s.lower().replace('ё','е')).split()
 for i,(role,text) in enumerate(J['lines']):
+    if REUSE and i not in J['redo']: continue
     ra,rt=prep[role]; sp=J['chars'][role].get('speed',1.0)
     gt=text if '+' in text else acc.process_all(text)
-    wav,sr,_=infer_process(ra,rt,gt,model,voc,cross_fade_duration=0.15,nfe_step=J.get('nfe',32),speed=sp)
-    sf.write('/tmp/o.wav',wav,sr)
+    best=None
+    for att in range(J.get('tries',4)):
+        torch.manual_seed(1000*i+att)
+        wav,sr,_=infer_process(ra,rt,gt,model,voc,cross_fade_duration=0.15,nfe_step=J.get('nfe',32),speed=sp*(1-0.05*att))
+        sf.write('/tmp/t.wav',wav,sr)
+        segs,_=wm.transcribe(load16('/tmp/t.wav'),language='ru',beam_size=5)
+        hyp=' '.join(s.text for s in segs)
+        r=difflib.SequenceMatcher(None,' '.join(norm(text)),' '.join(norm(hyp))).ratio()
+        print('try',i,att,round(r,3),hyp,flush=True)
+        if best is None or r>best[0]: best=(r,wav.copy())
+        if r>=0.93: break
+    sf.write('/tmp/o.wav',best[1],sr)
     ps=J['chars'][role].get('pitch',0)
     if ps: subprocess.run(['sox','/tmp/o.wav','/tmp/o2.wav','pitch',str(int(ps*100))],check=True); src='/tmp/o2.wav'
     else: src='/tmp/o.wav'
-    subprocess.run(['ffmpeg','-v','error','-y','-i',src,'-af','silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse','-b:a','160k',f'out/{i}.mp3'],check=True)
+    subprocess.run(['ffmpeg','-v','error','-y','-i',src,'-af','silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.08,areverse,silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.12,areverse','-b:a','160k',f'out/{i}.mp3'],check=True)
     segs,_=wm.transcribe(load16(f'out/{i}.mp3'),language='ru',word_timestamps=True)
     W[str(i)]=[[x.start,x.end,x.word.strip()] for s in segs for x in s.words]
     print(i,role,' '.join(w[2] for w in W[str(i)]),flush=True)
