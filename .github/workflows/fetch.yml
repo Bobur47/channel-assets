@@ -1,0 +1,22 @@
+name: fetch-arts
+on:
+  workflow_dispatch:
+    inputs:
+      run: {required: true}
+      dest: {required: true}
+permissions:
+  contents: write
+  actions: read
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          gh run download ${{ inputs.run }} -R ${{ github.repository }} -D arts
+          mkdir -p tmp/${{ inputs.dest }} && find arts -name '*.jpg' -exec cp {} tmp/${{ inputs.dest }}/ \;
+          ls tmp/${{ inputs.dest }}
+          git config user.name bot && git config user.email bot@x
+          git add tmp/${{ inputs.dest }} && git commit -m "fetch ${{ inputs.dest }}"
+          for n in 1 2 3 4 5; do git pull --rebase && git push && break; sleep 7; done
