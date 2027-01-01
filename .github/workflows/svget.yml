@@ -7,8 +7,12 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p tmp && python3 tools/svget.py tmp/svget.json && mv tmp/svget.tgz tmp/svget2.tgz
+      - run: mkdir -p tmp && python3 tools/svget.py tmp/svget.json && cp tmp/svget.tgz /tmp/out.tgz && git checkout -- tmp/ 2>/dev/null || true
         env: {SV_KEY: "${{ secrets.SECRETVOICER_API_KEY }}"}
+      - uses: actions/upload-artifact@v4
+        with: {name: svget, path: /tmp/out.tgz}
       - run: |
           git config user.name bot; git config user.email bot@x
-          git add tmp/svget2.tgz && git commit -m svget2 && git pull --rebase && git push
+          git pull --rebase
+          cp /tmp/out.tgz tmp/svget2.tgz
+          git add tmp/svget2.tgz && git commit -m svget2 && git push
