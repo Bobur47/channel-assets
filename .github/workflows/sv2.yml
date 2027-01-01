@@ -1,0 +1,18 @@
+name: sv2
+on: workflow_dispatch
+permissions: {contents: write}
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        r: [[72,90,s1],[90,108,s2],[108,126,s3],[126,143,s4]]
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p tmp && python3 tools/sv2.py tmp/tkr_k.json ${{ matrix.r[0] }} ${{ matrix.r[1] }} ${{ matrix.r[2] }}
+        env: {SV_KEY: "${{ secrets.SECRETVOICER_API_KEY }}"}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "${{ matrix.r[2] }}", path: "tmp/tkr_${{ matrix.r[2] }}_voice.tgz"}
